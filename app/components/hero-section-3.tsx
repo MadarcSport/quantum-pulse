@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import CanvaApp2 from "../canva/CanvaApp2";
 
 type HeroSection3Props = {
   kicker?: string;
@@ -54,28 +53,9 @@ export function HeroSection3({
     <section
       style={{
         display: "grid",
-        gap: 28,
+        gap: 0,
       }}
     >
-      <div
-        style={{
-          overflow: "hidden",
-          borderRadius: 24,
-          border: "1px solid rgba(148, 163, 184, 0.2)",
-          boxShadow: "0 24px 80px rgba(2, 6, 23, 0.45)",
-          background: "rgba(15, 23, 42, 0.78)",
-        }}
-      >
-        <CanvaApp2
-          style={{ width: "100%" }}
-          canvasStyle={{
-            width: "100%",
-            minHeight: 240,
-            height: "clamp(240px, 32vw, 360px)",
-          }}
-        />
-      </div>
-
       <div style={{ maxWidth: 720 }}>
         <p
           style={{

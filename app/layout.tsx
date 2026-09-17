@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import Link from "next/link";
 import { BrandLogo } from "./components/brand-logo";
+import { PersistentHeroCanvas } from "./components/persistent-hero-canvas";
 import { SiteFooter } from "./components/site-footer";
 import { TopNav } from "./components/top-nav";
 import "./globals.css";
@@ -74,6 +75,7 @@ export default function RootLayout({
               </nav>
             </header>
 
+            <PersistentHeroCanvas />
             {children}
             <SiteFooter />
           </ClerkProvider>
@@ -123,6 +125,7 @@ export default function RootLayout({
               </nav>
             </header>
 
+            <PersistentHeroCanvas />
             {children}
             <SiteFooter />
           </>

@@ -136,7 +136,6 @@ export default function CanvaApp2({ style, canvasStyle }) {
         {isViewportReady ? (
           <CanvasErrorBoundary>
             <Canvas
-              key={`hero-canvas-${pathname}`}
               frameloop={isCanvasVisible ? "always" : "demand"}
               shadows
               // resize={{ scroll: true, debounce: { scroll: 50, resize: 0 } }}
