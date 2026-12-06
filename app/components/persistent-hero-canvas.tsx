@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import CanvaApp2 from "../canva/CanvaApp2";
 
-const HIDDEN_CANVAS_PATHS = ["/privacy", "/terms", "/sign-in", "/sign-up"];
+const HIDDEN_CANVAS_PATHS = ["/privacy", "/terms", "/sign-in", "/sign-up", "/immersive"];
 
 export function PersistentHeroCanvas() {
   const pathname = usePathname();

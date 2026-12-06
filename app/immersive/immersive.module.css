@@ -1,0 +1,109 @@
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 0;
+  color: #f8fafc;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.instructions {
+  margin: 8px 0 24px;
+  color: #b6c4d7;
+}
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+  gap: 16px;
+  align-items: start;
+}
+
+.viewer,
+.panel {
+  border: 1px solid #33425a;
+  border-radius: 20px;
+  background: #111d31;
+}
+
+.viewer {
+  height: clamp(380px, 52vw, 610px);
+  overflow: hidden;
+}
+
+.viewerMessage {
+  display: grid;
+  height: 100%;
+  margin: 0;
+  place-items: center;
+}
+
+.loading {
+  white-space: nowrap;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: #d3deeb;
+  font-size: 0.875rem;
+}
+
+.field select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #52647e;
+  border-radius: 8px;
+  background: #0a1426;
+  color: #f8fafc;
+  font: inherit;
+}
+
+.results {
+  margin: 16px 0 8px;
+  color: #b6c4d7;
+  font-size: 0.875rem;
+}
+
+.stocks {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.stocks li {
+  display: grid;
+  gap: 3px;
+  padding: 9px 0;
+  border-top: 1px solid #33425a;
+}
+
+.stocks span {
+  color: #b6c4d7;
+  font-size: 0.825rem;
+}
+
+@media (max-width: 760px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer {
+    height: clamp(280px, 72vw, 440px);
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuantumComputingIndustryTaxonomy",
+  "version": "2026.12",
+  "description": "Structured taxonomy of the quantum computing ecosystem and mapped equity tickers for Next.js frontend/database consumption.",
+  "categories": [
+    {
+      "id": "core-hardware",
+      "slug": "core-quantum-hardware",
+      "name": "Core Quantum Hardware (QPUs)",
+      "shortName": "QPUs & Processors",
+      "description": "Develops and manufactures physical quantum processing units across competing qubit modalities.",
+      "modalities": [
+        "Superconducting",
+        "Trapped-Ion",
+        "Neutral Atom",
+        "Photonic",
+        "Silicon Spin",
+        "Quantum Annealing"
+      ],
+      "colorToken": "#3B82F6",
+      "sortOrder": 1
+    },
+    {
+      "id": "cryogenics-cooling",
+      "slug": "cryogenic-cooling-systems",
+      "name": "Cryogenic & Cooling Systems",
+      "shortName": "Cryogenics",
+      "description": "Dilution refrigerators and ultra-low temperature hardware maintaining milli-Kelvin environments for superconducting QPUs.",
+      "modalities": [
+        "Dilution Refrigeration",
+        "Cryogenic Thermal Management"
+      ],
+      "colorToken": "#06B6D4",
+      "sortOrder": 2
+    },
+    {
+      "id": "photonics-optics",
+      "slug": "photonics-lasers-optics",
+      "name": "Photonics, Lasers & Optics",
+      "shortName": "Photonics & Lasers",
+      "description": "Optical chips, thin-film lithium niobate waveguides, single-photon sources/detectors, and precision laser arrays.",
+      "modalities": [
+        "Integrated Photonics",
+        "Precision Lasers",
+        "Optical Interconnects"
+      ],
+      "colorToken": "#8B5CF6",
+      "sortOrder": 3
+    },
+    {
+      "id": "enabling-infrastructure",
+      "slug": "enabling-hardware-infrastructure",
+      "name": "Enabling Hardware & Infrastructure",
+      "shortName": "Enabling Hardware",
+      "description": "Photomasks, semiconductor fabrication tooling, quantum sensing/atomic clocks, control electronics, and cryogenic cabling.",
+      "modalities": [
+        "Semiconductor Tooling",
+        "Control Electronics",
+        "Quantum Sensing"
+      ],
+      "colorToken": "#F59E0B",
+      "sortOrder": 4
+    },
+    {
+      "id": "software-applications",
+      "slug": "quantum-software-applications",
+      "name": "Quantum Software & Applications",
+      "shortName": "Software & Middleware",
+      "description": "Hardware-agnostic compilers, error-correction/mitigation middleware, SDKs, simulators, and hybrid algorithms.",
+      "modalities": [
+        "Compilers & IDEs",
+        "Error Mitigation",
+        "Hybrid Solvers"
+      ],
+      "colorToken": "#10B981",
+      "sortOrder": 5
+    },
+    {
+      "id": "security-networking",
+      "slug": "quantum-security-networking",
+      "name": "Quantum Security & Networking",
+      "shortName": "PQC & Networking",
+      "description": "Post-quantum cryptography (PQC) silicon, quantum key distribution (QKD), symmetric key agreement, and quantum repeaters.",
+      "modalities": [
+        "Post-Quantum Cryptography (PQC)",
+        "Quantum Key Distribution (QKD)",
+        "Quantum-Safe Silicon"
+      ],
+      "colorToken": "#EF4444",
+      "sortOrder": 6
+    },
+    {
+      "id": "cloud-hpc",
+      "slug": "cloud-hybrid-hpc-integration",
+      "name": "Cloud & Hybrid HPC Integration",
+      "shortName": "Cloud & HPC",
+      "description": "Managed cloud QPU access platforms and low-latency classical GPU-QPU supercomputing interconnects.",
+      "modalities": [
+        "Quantum Cloud Access",
+        "GPU-QPU Interconnects"
+      ],
+      "colorToken": "#6366F1",
+      "sortOrder": 7
+    }
+  ],
+  "tickers": [
+    {
+      "ticker": "IONQ",
+      "exchange": "NYSE",
+      "name": "IonQ, Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "security-networking"
+      ],
+      "modality": "Trapped-Ion",
+      "summary": "Develops trapped-ion quantum computers accessible via major cloud providers alongside quantum networking hardware."
+    },
+    {
+      "ticker": "QNT",
+      "exchange": "NASDAQ",
+      "name": "Quantinuum",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "software-applications",
+        "security-networking"
+      ],
+      "modality": "Trapped-Ion",
+      "summary": "Integrated trapped-ion hardware and quantum software/cybersecurity developer spun out from Honeywell."
+    },
+    {
+      "ticker": "RGTI",
+      "exchange": "NASDAQ",
+      "name": "Rigetti Computing, Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "cloud-hpc"
+      ],
+      "modality": "Superconducting",
+      "summary": "Builds modular multi-chiplet superconducting quantum processors and Quantum Cloud Services."
+    },
+    {
+      "ticker": "QBTS",
+      "exchange": "NYSE",
+      "name": "D-Wave Quantum Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "software-applications",
+        "cloud-hpc"
+      ],
+      "modality": "Quantum Annealing",
+      "summary": "Commercial quantum annealing systems, gate-model R&D, and Leap hybrid cloud optimization solvers."
+    },
+    {
+      "ticker": "XNDU",
+      "exchange": "NASDAQ",
+      "name": "Xanadu Quantum Technologies Ltd.",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "photonics-optics",
+        "software-applications"
+      ],
+      "modality": "Photonic",
+      "summary": "Room-temperature photonic quantum hardware and creator of the PennyLane open-source quantum software library."
+    },
+    {
+      "ticker": "INFQ",
+      "exchange": "NASDAQ",
+      "name": "Infleqtion, Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "enabling-infrastructure",
+      "secondaryCategories": [
+        "core-hardware",
+        "software-applications"
+      ],
+      "modality": "Neutral Atom",
+      "summary": "Neutral-atom quantum computing, optical atomic clocks, RF quantum sensors, and Superstaq compiler software."
+    },
+    {
+      "ticker": "QUBT",
+      "exchange": "NASDAQ",
+      "name": "Quantum Computing Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "software-applications",
+      "secondaryCategories": [
+        "photonics-optics"
+      ],
+      "modality": "Photonic",
+      "summary": "Entropy quantum optimization software and thin-film lithium niobate (TFLN) nanophotonic foundry chips."
+    },
+    {
+      "ticker": "HQ",
+      "exchange": "NASDAQ",
+      "name": "Horizon Quantum Computing",
+      "isPurePlay": true,
+      "primaryCategory": "software-applications",
+      "secondaryCategories": [],
+      "modality": "Hardware-Agnostic",
+      "summary": "Builds compiler infrastructure (Triple Alpha IDE) translating classical code into hardware-agnostic quantum programs."
+    },
+    {
+      "ticker": "ARQQ",
+      "exchange": "NASDAQ",
+      "name": "Arqit Quantum Inc.",
+      "isPurePlay": true,
+      "primaryCategory": "security-networking",
+      "secondaryCategories": [
+        "software-applications"
+      ],
+      "modality": "Post-Quantum Cryptography",
+      "summary": "Symmetric key agreement and quantum-safe encryption software protecting enterprise networks."
+    },
+    {
+      "ticker": "LAES",
+      "exchange": "NASDAQ",
+      "name": "SEALSQ Corp",
+      "isPurePlay": true,
+      "primaryCategory": "security-networking",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Post-Quantum Silicon",
+      "summary": "Designs post-quantum semiconductor microcontrollers and TPMs with NIST-standardized PQC algorithms."
+    },
+    {
+      "ticker": "PLAB",
+      "exchange": "NASDAQ",
+      "name": "Photronics, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "enabling-infrastructure",
+      "secondaryCategories": [
+        "photonics-optics"
+      ],
+      "modality": "Semiconductor Photomasks",
+      "summary": "Manufactures high-precision photomasks essential for patterning integrated circuits, photonics, and quantum chips."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quantumTaxonomy from "../data/quantum-taxonomy.json";
 import type { StockCmfMetrics, StockQuote } from "../lib/stock-quote";
 import { StockForecastCard } from "./stock-forecast-card";
 import { StockChartDialog } from "./stock-chart-dialog";
@@ -90,6 +91,12 @@ export function StockSnapshotSection({
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const [hasLogoError, setHasLogoError] = useState(false);
   const showLogoFallback = !logoUrl || hasLogoError;
+  const quantumStock = quantumTaxonomy.tickers.find(
+    ({ ticker }) => ticker === title,
+  );
+  const quantumCategory = quantumTaxonomy.categories.find(
+    ({ id }) => id === quantumStock?.primaryCategory,
+  );
 
   const volumeDeltaPct =
     avgVolume7d !== null && avgVolume90d !== null && avgVolume90d > 0
@@ -213,6 +220,11 @@ export function StockSnapshotSection({
               <div className={styles.nameBlock}>
                 <h2 className={styles.symbolPrimary}>{title}</h2>
                 <p className={styles.companyName}>{stockName}</p>
+                {quantumStock && quantumCategory ? (
+                  <p className={styles.quantumIndustry}>
+                    {quantumCategory.shortName} · {quantumStock.modality}
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>

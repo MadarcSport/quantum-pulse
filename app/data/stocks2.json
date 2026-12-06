@@ -1,0 +1,79 @@
+[
+  {
+    "symbol": "QUBT",
+    "name": "Quantum Computing Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/quantum-computing--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "RGTI",
+    "name": "Rigetti Computing Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/rigetti-computing-redeemable--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "QBTS",
+    "name": "D-Wave Quantum Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/d-wave-quantum--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "XNDU",
+    "name": "Xanadu Quantum Technologies Limited.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/xanadu-quantum-technologies-limited-class-b--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "IONQ",
+    "name": "IonQ Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/ionq--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "INFQ",
+    "name": "Inflection Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/infleqtion--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "ARQQ",
+    "name": "Arqit Quantum Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/arqit-quantum--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "LAES",
+    "name": "SEALSQ Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/sealsq--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "PLAB",
+    "name": "Photronics Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/photronics--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "QNT",
+    "name": "Quantinuum Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/quantinuum--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "HQ",
+    "name": "Horizon Quantum Holdings Ltd.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/horizon-quantum-ltd-class-a--big.svg",
+    "enabled": true,
+    "showChart": true
+  }
+]

@@ -190,3 +190,4 @@ export default function CanvaApp({ style, canvasStyle }) {
     </div>
   );
 }
+``
