@@ -1,9 +1,11 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { Bounds, Environment, Html, OrbitControls } from "@react-three/drei";
+import { Bounds, Html, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import * as THREE from "three";
 import CanvasErrorBoundary from "../canva/CanvasErrorBoundary";
+import Lightroom3 from "../canva/Lightroom3";
 import { QuantumPulse } from "../canva/QuantumPulse";
 import taxonomy from "../data/quantum-taxonomy.json";
 import stocks from "../data/stocks.json";
@@ -16,10 +18,6 @@ const coreModalities = taxonomy.categories.find(
 const taxonomyByTicker = new Map(
   taxonomy.tickers.map((entry) => [entry.ticker, entry]),
 );
-const studioEnvironmentUrl = new URL(
-  "../canva/assets/studio2.hdr",
-  import.meta.url,
-).href;
 
 export function ImmersiveExplorer() {
   const [selection, setSelection] = useState({ categoryId: "", modality: "" });
@@ -47,19 +45,14 @@ export function ImmersiveExplorer() {
         <CanvasErrorBoundary>
           <Canvas
             camera={{ position: [6, 9, 10], fov: 40 }}
+            // gl={{ toneMapping: THREE.ACESFilmicToneMapping }}
+            gl={{ toneMapping: THREE.NeutralToneMapping }}
             dpr={[1, 1.75]}
             fallback={
               <p className={styles.viewerMessage}>WebGL is unavailable.</p>
             }
           >
             <color attach="background" args={["#111d31"]} />
-            <hemisphereLight args={["#d7e9ff", "#777180", 6]} />
-            <directionalLight position={[4, 8, 5]} intensity={3} />
-            <directionalLight
-              position={[-5, 4, -4]}
-              color="#9dc7ff"
-              intensity={2}
-            />
             <OrbitControls
               makeDefault
               enablePan={false}
@@ -74,7 +67,13 @@ export function ImmersiveExplorer() {
                 </Html>
               }
             >
-              <Environment files={studioEnvironmentUrl} />
+              <Lightroom3
+                profileId="sundowner_1"
+                // profileId="sundowner_1"
+                environmentIntensity={2.1}
+                hemisphereIntensity={2.65}
+                ambientIntensity={0.82}
+              />
               <Bounds fit observe margin={1.2}>
                 <QuantumPulse onSelect={setSelection} selection={selection} />
               </Bounds>

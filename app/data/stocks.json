@@ -75,5 +75,54 @@
     "logoUrl": "https://s3-symbol-logo.tradingview.com/horizon-quantum-ltd-class-a--big.svg",
     "enabled": true,
     "showChart": true
+  },
+  {
+    "symbol": "IBM",
+    "name": "International Business Machines Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/international-bus-mach--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/microsoft--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc. Class A",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/alphabet--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/amazon--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/nvidia--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "INTC",
+    "name": "Intel Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/intel--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/advanced-micro-devices--big.svg",
+    "enabled": true,
+    "showChart": true
   }
 ]

@@ -60,7 +60,12 @@ export function getHdrMaterialIntensity(profileId = DEFAULT_HDR_PROFILE_ID) {
 
 export const HDR_INTENSITY = getHdrMaterialIntensity();
 
-export default function Lightroom3({ profileId = DEFAULT_HDR_PROFILE_ID }) {
+export default function Lightroom3({
+  profileId = DEFAULT_HDR_PROFILE_ID,
+  environmentIntensity,
+  hemisphereIntensity,
+  ambientIntensity,
+}) {
   const profile = getHdrProfile(profileId);
   const hdrUrl = HDR_URLS[profile.id] ?? HDR_URLS[DEFAULT_HDR_PROFILE_ID];
   const adaptive = getAdaptiveLighting(profile);
@@ -70,16 +75,16 @@ export default function Lightroom3({ profileId = DEFAULT_HDR_PROFILE_ID }) {
       <Environment
         files={hdrUrl}
         background={false}
-        environmentIntensity={adaptive.environmentIntensity}
+        environmentIntensity={environmentIntensity ?? adaptive.environmentIntensity}
         backgroundIntensity={0}
       />
 
       <hemisphereLight
         skyColor={profile.lighting.hemisphereSkyColor}
         groundColor={profile.lighting.hemisphereGroundColor}
-        intensity={adaptive.hemisphereIntensity}
+        intensity={hemisphereIntensity ?? adaptive.hemisphereIntensity}
       />
-      <ambientLight intensity={adaptive.ambientIntensity} />
+      <ambientLight intensity={ambientIntensity ?? adaptive.ambientIntensity} />
 
       <spotLight
         position={profile.lighting.keySpot.position}

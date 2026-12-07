@@ -238,6 +238,92 @@
       ],
       "modality": "Semiconductor Photomasks",
       "summary": "Manufactures high-precision photomasks essential for patterning integrated circuits, photonics, and quantum chips."
+    },
+    {
+      "ticker": "IBM",
+      "exchange": "NYSE",
+      "name": "International Business Machines Corporation",
+      "isPurePlay": false,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "cloud-hpc",
+        "software-applications"
+      ],
+      "modality": "Superconducting",
+      "summary": "Builds superconducting quantum processors and provides cloud access and the Qiskit SDK."
+    },
+    {
+      "ticker": "MSFT",
+      "exchange": "NASDAQ",
+      "name": "Microsoft Corporation",
+      "isPurePlay": false,
+      "primaryCategory": "cloud-hpc",
+      "secondaryCategories": [
+        "core-hardware",
+        "software-applications"
+      ],
+      "modality": "Quantum Cloud Access",
+      "summary": "Azure Quantum provides access to multiple quantum hardware providers. Microsoft also develops quantum software and researches topological qubits."
+    },
+    {
+      "ticker": "GOOGL",
+      "exchange": "NASDAQ",
+      "name": "Alphabet Inc. Class A",
+      "isPurePlay": false,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "software-applications"
+      ],
+      "modality": "Superconducting",
+      "summary": "Google Quantum AI develops superconducting processors and researches quantum error correction."
+    },
+    {
+      "ticker": "AMZN",
+      "exchange": "NASDAQ",
+      "name": "Amazon.com, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "cloud-hpc",
+      "secondaryCategories": [
+        "core-hardware"
+      ],
+      "modality": "Quantum Cloud Access",
+      "summary": "Amazon Braket provides managed access to quantum hardware and simulators. AWS also researches quantum processors."
+    },
+    {
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "name": "NVIDIA Corporation",
+      "isPurePlay": false,
+      "primaryCategory": "software-applications",
+      "secondaryCategories": [
+        "cloud-hpc"
+      ],
+      "modality": "Hardware-Agnostic",
+      "summary": "CUDA-Q supports hybrid quantum-classical programming across quantum hardware backends. NVQLink connects quantum systems with GPU infrastructure."
+    },
+    {
+      "ticker": "INTC",
+      "exchange": "NASDAQ",
+      "name": "Intel Corporation",
+      "isPurePlay": false,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Silicon Spin",
+      "summary": "Develops silicon spin-qubit research chips using semiconductor fabrication processes."
+    },
+    {
+      "ticker": "AMD",
+      "exchange": "NASDAQ",
+      "name": "Advanced Micro Devices, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "cloud-hpc",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Hybrid Quantum-Classical Computing",
+      "summary": "Supplies CPUs, GPUs, and FPGAs for hybrid quantum-classical computing and collaborates with IBM on quantum-centric supercomputing."
     }
   ]
 }
