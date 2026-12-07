@@ -34,3 +34,45 @@
     object-position: center;
   }
 }
+
+.animatedPreview {
+  margin-top: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 24px;
+  background: #07111f;
+  color: #f8fafc;
+}
+
+.bookCanvas {
+  height: clamp(270px, 55vw, 520px);
+}
+
+.pageControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 12px 16px;
+}
+
+.pageControls span {
+  min-width: 7.5rem;
+  text-align: center;
+}
+
+.pageControls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #056cfc;
+  border-radius: 50px;
+  background: #0f172a86;
+  color: inherit;
+  font-size: 1.55rem;
+  cursor: pointer;
+}
+
+.pageControls button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}

@@ -68,7 +68,7 @@ export default function RootLayout({
                   }}
                 >
                   <BrandLogo size={60} mobileSize={44} />
-                  <span>Pulse</span>
+                  <span>Sector</span>
                 </Link>
 
                 <TopNav authEnabled />
@@ -118,7 +118,7 @@ export default function RootLayout({
                   }}
                 >
                   <BrandLogo size={65} mobileSize={44} />
-                  <span>Pulse</span>
+                  <span>Sector</span>
                 </Link>
 
                 <TopNav authEnabled={false} />

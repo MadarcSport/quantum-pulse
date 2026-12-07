@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,12 +8,14 @@ type HeroSection3Props = {
   kicker?: string;
   title?: string;
   description?: string;
+  children?: ReactNode;
 };
 
 export function HeroSection3({
   kicker = "React Three Fiber • drei • Draco-ready",
   title = "Quantum Stocks",
   description = "Selection of Stocks involved in Quantum Computing research, development, or applications.",
+  children,
 }: HeroSection3Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -93,6 +95,7 @@ export function HeroSection3({
           {description}
         </p>
       </div>
+      {children}
     </section>
   );
 }
