@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { AnimatedEbookPreview } from "./animated-ebook-preview";
 import { HeroSection3 } from "../components/hero-section-3";
+import { EbookRequestForm } from "./ebook-request-form";
+import { getNewsletterConfig } from "./ebook-request-config";
 import styles from "./page.module.css";
 
 export default function EbookPage() {
@@ -23,6 +25,7 @@ export default function EbookPage() {
           />
         </div>
         <AnimatedEbookPreview />
+        <EbookRequestForm newsletterEnabled={getNewsletterConfig() !== null} />
       </HeroSection3>
     </main>
   );
