@@ -20,7 +20,14 @@ async function postToBrevo(
   });
 
   if (!response.ok) {
-    throw new Error(`Brevo ${path} returned HTTP ${response.status}`);
+    const details = await response.json().catch(() => null);
+    const code = typeof details?.code === "string" && /^[a-z_]{1,60}$/.test(details.code)
+      ? ` (${details.code})`
+      : "";
+    const ipBlocked = typeof details?.message === "string" &&
+      /(?:unrecogni[sz]ed|unauthori[sz]ed|blocked) IP/i.test(details.message);
+    const reason = ipBlocked ? " — Brevo blocked the server IP" : "";
+    throw new Error(`Brevo ${path} returned HTTP ${response.status}${code}${reason}`);
   }
 }
 

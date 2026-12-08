@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingIncludes: {
+    "/ebook": ["./Welcome_to_quantum_leap.pdf"],
+  },
   images: {
     remotePatterns: [
       {
