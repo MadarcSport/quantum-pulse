@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { NewsArticle } from "@/app/lib/news";
 
@@ -112,18 +113,26 @@ export function ArticleReader({ article }: ArticleReaderProps) {
                 flexWrap: "wrap",
               }}
             >
-              <p
+              <Link
+                href="/news"
                 style={{
-                  margin: 0,
-                  color: isClearMode ? "#0c4a6e" : "#38bdf8",
-                  fontSize: 12,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  minHeight: 44,
+                  padding: "0 14px",
+                  border: toggleTrackBorder,
+                  borderRadius: 999,
+                  background: toggleTrackBackground,
+                  color: headingColor,
+                  fontSize: 14,
                   fontWeight: 700,
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
+                  textDecoration: "none",
                 }}
               >
-                Quantum Industry News
-              </p>
+                <span aria-hidden="true">←</span>
+                Back to all articles
+              </Link>
 
               <button
                 type="button"
@@ -252,8 +261,24 @@ export function ArticleReader({ article }: ArticleReaderProps) {
             >
               {article.title}
             </h1>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <Image
+                src="/news/toubia-marc.webp"
+                alt=""
+                width={36}
+                height={36}
+                style={{ borderRadius: "50%", objectFit: "cover" }}
+              />
+              <p style={{ margin: 0, color: bodyColor, fontSize: 14 }}>
+                Written by <strong>TOUBIA Marc</strong>
+              </p>
+            </div>
             <p style={{ margin: 0, color: subtleTextColor, fontSize: 14 }}>
-              {article.date}
+              Published by{" "}
+              <Link href="/news" style={{ color: "inherit" }}>
+                Quantum Sector
+              </Link>
+              {article.date ? ` · ${article.date}` : null}
             </p>
           </header>
 

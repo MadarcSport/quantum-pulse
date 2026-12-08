@@ -4,11 +4,18 @@ import { useActionState } from "react";
 import { requestEbook } from "./request-ebook";
 import styles from "./page.module.css";
 
-export function EbookRequestForm({ newsletterEnabled }: { newsletterEnabled: boolean }) {
+export function EbookRequestForm({
+  newsletterEnabled,
+}: {
+  newsletterEnabled: boolean;
+}) {
   const [message, formAction, pending] = useActionState(requestEbook, "");
 
   return (
-    <section className={styles.ebookRequest} aria-labelledby="ebook-request-heading">
+    <section
+      className={styles.ebookRequest}
+      aria-labelledby="ebook-request-heading"
+    >
       <h2 id="ebook-request-heading">Get the ebook</h2>
       <form action={formAction}>
         <label htmlFor="ebook-request-email">Email address</label>
@@ -23,7 +30,7 @@ export function EbookRequestForm({ newsletterEnabled }: { newsletterEnabled: boo
         {newsletterEnabled && (
           <label className={styles.newsletterOption}>
             <input type="checkbox" name="newsletter" />
-            I’d also like to receive the Quantum Sector newsletter.
+            I’d also like to receive the Quantum_Sector newsletter.
           </label>
         )}
         <button type="submit" disabled={pending}>
