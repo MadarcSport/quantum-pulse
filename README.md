@@ -9,6 +9,13 @@ A Next.js project using React and TypeScript.
 - `npm run start` - start the production server
 - `npm run lint` - run lint checks
 
+## Exploring stocks
+
+On the Stocks page, select an industry sector on the 3D board or in the
+industry menu to filter stock cards. The QPU sector also supports filtering by
+technology. These filters work together with the existing metric sort; choose
+All segments to see the full watchlist again.
+
 ## Clerk production setup
 
 This app is prepared for Clerk with a custom production domain.

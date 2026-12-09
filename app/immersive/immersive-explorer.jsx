@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { Bounds, Html, OrbitControls } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useEffect, useState } from "react";
+import { Bounds, Html, OrbitControls, useBounds } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import CanvasErrorBoundary from "../canva/CanvasErrorBoundary";
-import Lightroom3 from "../canva/Lightroom3";
+import Lightroom4 from "../canva/Lightroom4";
 import { QuantumPulse } from "../canva/QuantumPulse";
 import taxonomy from "../data/quantum-taxonomy.json";
 import stocks from "../data/stocks.json";
@@ -18,22 +18,60 @@ const coreModalities = taxonomy.categories.find(
 const taxonomyByTicker = new Map(
   taxonomy.tickers.map((entry) => [entry.ticker, entry]),
 );
+const enabledStocks = stocks.filter(({ enabled }) => enabled);
 
-export function ImmersiveExplorer() {
-  const [selection, setSelection] = useState({ categoryId: "", modality: "" });
-  const { categoryId, modality = "" } = selection;
-  const matchingStocks = stocks.filter(({ symbol, enabled }) => {
-    if (!enabled) return false;
-    if (!categoryId) return true;
+function FitBoardCamera() {
+  const bounds = useBounds();
+  const controls = useThree((state) => state.controls);
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
 
-    const entry = taxonomyByTicker.get(symbol);
-    return (
-      entry &&
-      (entry.primaryCategory === categoryId ||
-        entry.secondaryCategories.includes(categoryId)) &&
-      (!modality || entry.modality === modality)
-    );
+  // Canvas updates can replace the size object even when the dimensions match.
+  useEffect(() => {
+    if (controls && width > 0 && height > 0) {
+      bounds.refresh().clip();
+      controls.maxDistance = bounds.getSize().distance * 1.1;
+      bounds.reset();
+    }
+  }, [bounds, controls, width, height]);
+
+  return null;
+}
+
+export function matchesIndustrySelection(symbol, { categoryId, modality }) {
+  if (!categoryId) return true;
+
+  const entry = taxonomyByTicker.get(symbol);
+  return Boolean(
+    entry &&
+    (entry.primaryCategory === categoryId ||
+      entry.secondaryCategories.includes(categoryId)) &&
+    (!modality || entry.modality === modality),
+  );
+}
+
+export function ImmersiveExplorer({
+  selection: controlledSelection,
+  onSelectionChange,
+  stocks: availableStocks = enabledStocks,
+  showStockList = true,
+} = {}) {
+  const [localSelection, setLocalSelection] = useState({
+    categoryId: "",
+    modality: "",
   });
+  const selection = controlledSelection ?? localSelection;
+  const { categoryId, modality = "" } = selection;
+  const setSelection = (nextSelection) => {
+    if (onSelectionChange) {
+      onSelectionChange(nextSelection);
+    } else {
+      setLocalSelection(nextSelection);
+    }
+  };
+  const matchingStocks = availableStocks.filter(({ symbol }) =>
+    matchesIndustrySelection(symbol, selection),
+  );
 
   return (
     <div className={styles.explorer}>
@@ -44,10 +82,11 @@ export function ImmersiveExplorer() {
       >
         <CanvasErrorBoundary>
           <Canvas
-            camera={{ position: [6, 9, 10], fov: 40 }}
-            // gl={{ toneMapping: THREE.ACESFilmicToneMapping }}
-            gl={{ toneMapping: THREE.NeutralToneMapping }}
+            camera={{ position: [6, 6, 15], fov: 35 }}
+            gl={{ toneMapping: THREE.AgXToneMapping }}
             dpr={[1, 1.75]}
+            // Page scrolling moves the canvas without changing its dimensions.
+            resize={{ scroll: false }}
             fallback={
               <p className={styles.viewerMessage}>WebGL is unavailable.</p>
             }
@@ -58,7 +97,6 @@ export function ImmersiveExplorer() {
               enablePan={false}
               maxPolarAngle={Math.PI / 2}
               minDistance={5}
-              maxDistance={22}
             />
             <Suspense
               fallback={
@@ -67,15 +105,10 @@ export function ImmersiveExplorer() {
                 </Html>
               }
             >
-              <Lightroom3
-                profileId="sundowner_1"
-                // profileId="sundowner_1"
-                environmentIntensity={2.1}
-                hemisphereIntensity={2.65}
-                ambientIntensity={0.82}
-              />
-              <Bounds fit observe margin={1.2}>
+              <Lightroom4 />
+              <Bounds margin={0.9}>
                 <QuantumPulse onSelect={setSelection} selection={selection} />
+                <FitBoardCamera />
               </Bounds>
             </Suspense>
           </Canvas>
@@ -86,7 +119,7 @@ export function ImmersiveExplorer() {
         className={styles.panel}
         aria-labelledby="immersive-stocks-title"
       >
-        <h2 id="immersive-stocks-title">Explore stocks</h2>
+        <h2 id="immersive-stocks-title">Filter by industry sector</h2>
         <label className={styles.field}>
           Industry segment
           <select
@@ -126,14 +159,16 @@ export function ImmersiveExplorer() {
             ? "No stocks in the watchlist match this selection."
             : `${matchingStocks.length} ${matchingStocks.length === 1 ? "stock" : "stocks"}`}
         </p>
-        <ul className={styles.stocks}>
-          {matchingStocks.map(({ symbol, name }) => (
-            <li key={symbol}>
-              <strong>{symbol}</strong>
-              <span>{name}</span>
-            </li>
-          ))}
-        </ul>
+        {showStockList && (
+          <ul className={styles.stocks}>
+            {matchingStocks.map(({ symbol, name }) => (
+              <li key={symbol}>
+                <strong>{symbol}</strong>
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

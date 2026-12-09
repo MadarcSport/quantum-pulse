@@ -46,8 +46,6 @@ export function TopNav({ authEnabled = true }: TopNavProps) {
     pathname === "/stocks" || pathname.startsWith("/stocks/");
   const isNewsActive = pathname === "/news" || pathname.startsWith("/news/");
   const isEbookActive = pathname === "/ebook" || pathname.startsWith("/ebook/");
-  const isImmersiveActive =
-    pathname === "/immersive" || pathname.startsWith("/immersive/");
   const authPillStyle = {
     padding: "8px 14px",
     borderRadius: 999,
@@ -85,14 +83,6 @@ export function TopNav({ authEnabled = true }: TopNavProps) {
           onClick={onNavigate}
         >
           Stocks
-        </Link>
-        <Link
-          href="/immersive"
-          style={getLinkStyle(isImmersiveActive)}
-          onClick={onNavigate}
-          aria-current={isImmersiveActive ? "page" : undefined}
-        >
-          Immersive
         </Link>
         <Link
           href="/news"

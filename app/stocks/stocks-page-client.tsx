@@ -2,6 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { StockSnapshotSection } from "../components/stock-snapshot-section";
+import {
+  ImmersiveExplorer,
+  matchesIndustrySelection,
+} from "../immersive/immersive-explorer";
+import type { IndustrySelection } from "../immersive/immersive-explorer";
 import styles from "./stocks-page-client.module.css";
 
 import type { StockCmfMetrics, StockQuote } from "../lib/stock-quote";
@@ -60,13 +65,20 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
   const [activeFilter, setActiveFilter] = useState<FilterKey | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [industrySelection, setIndustrySelection] = useState<IndustrySelection>({
+    categoryId: "",
+    modality: "",
+  });
 
   const sortedStocks = useMemo(() => {
+    const filteredStocks = stocks.filter((stock) =>
+      matchesIndustrySelection(stock.symbol, industrySelection),
+    );
     if (activeFilter === null) {
-      return stocks;
+      return filteredStocks;
     }
 
-    return [...stocks].sort((left, right) => {
+    return filteredStocks.sort((left, right) => {
       const metricOrder = compareNullableDesc(
         left.metrics[activeFilter],
         right.metrics[activeFilter],
@@ -78,7 +90,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
 
       return left.originalIndex - right.originalIndex;
     });
-  }, [activeFilter, stocks]);
+  }, [activeFilter, industrySelection, stocks]);
 
   const activeLabel = FILTER_OPTIONS.find(
     (option) => option.key === activeFilter,
@@ -95,10 +107,6 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
   const pageStart =
     sortedStocks.length === 0 ? 0 : (currentPage - 1) * STOCKS_PER_PAGE + 1;
   const pageEnd = Math.min(currentPage * STOCKS_PER_PAGE, sortedStocks.length);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeFilter]);
 
   useEffect(() => {
     if (currentPage > totalPages) {
@@ -126,6 +134,22 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
 
   return (
     <section style={{ display: "grid", gap: 8 }}>
+      <section className={styles.industrySection} aria-label="Industry sector filter">
+        <h2>Explore by industry sector</h2>
+        <p>
+          Select a sector on the board or use the menus to filter the stock
+          cards below. Drag to rotate and scroll or pinch to zoom.
+        </p>
+        <ImmersiveExplorer
+          selection={industrySelection}
+          onSelectionChange={(selection) => {
+            setIndustrySelection(selection);
+            setCurrentPage(1);
+          }}
+          stocks={stocks}
+          showStockList={false}
+        />
+      </section>
       <section className={styles.filterCard} aria-label="Stock filters">
         <div className={styles.filterHeader}>
           <div className={styles.filterHeadlineRow}>
@@ -198,6 +222,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
                   aria-pressed={activeFilter === option.key}
                   onClick={() => {
                     setActiveFilter(option.key);
+                    setCurrentPage(1);
                     setIsFilterOpen(false);
                   }}
                 >
@@ -210,6 +235,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
                 className={styles.clearButton}
                 onClick={() => {
                   setActiveFilter(null);
+                  setCurrentPage(1);
                   setIsFilterOpen(false);
                 }}
                 disabled={activeFilter === null}
@@ -222,6 +248,12 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
       ) : null}
 
       <div style={{ display: "grid", gap: 28 }}>
+        {sortedStocks.length === 0 && (
+          <p className={styles.emptyState} role="status">
+            No stocks match this industry selection. Choose another sector or
+            select All segments.
+          </p>
+        )}
         {paginatedStocks.map((stock) => (
           <StockSnapshotSection
             key={stock.symbol}

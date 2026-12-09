@@ -30,7 +30,8 @@
 }
 
 .viewer {
-  height: clamp(380px, 52vw, 610px);
+  /* height: clamp(380px, 52vw, 610px); */
+  height: clamp(280px, 35vw, 400px);
   overflow: hidden;
 }
 
@@ -104,6 +105,7 @@
   }
 
   .viewer {
-    height: clamp(280px, 72vw, 440px);
+    /* height: clamp(280px, 72vw, 440px); */
+    height: clamp(220px, 60vw, 320px);
   }
 }

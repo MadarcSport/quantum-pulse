@@ -1,3 +1,24 @@
+.industrySection {
+  margin-bottom: 20px;
+}
+
+.industrySection h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #f8fafc;
+}
+
+.industrySection > p {
+  margin: 8px 0 16px;
+  color: #b6c4d7;
+  line-height: 1.6;
+}
+
+.emptyState {
+  margin: 16px 0;
+  color: #cbd5e1;
+}
+
 .filterCard {
   /* border: 1px solid rgba(148, 163, 184, 0.18); */
   border-radius: 20px;
