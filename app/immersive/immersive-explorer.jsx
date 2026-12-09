@@ -56,6 +56,7 @@ export function ImmersiveExplorer({
   stocks: availableStocks = enabledStocks,
   showStockList = true,
 } = {}) {
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [localSelection, setLocalSelection] = useState({
     categoryId: "",
     modality: "",
@@ -82,8 +83,9 @@ export function ImmersiveExplorer({
       >
         <CanvasErrorBoundary>
           <Canvas
-            camera={{ position: [6, 6, 15], fov: 35 }}
-            gl={{ toneMapping: THREE.AgXToneMapping }}
+            camera={{ position: [6, 6, 15], fov: 38 }}
+            gl={{ toneMapping: THREE.ACESFilmicToneMapping }}
+            // gl={{ toneMapping: THREE.AgXToneMapping }}
             dpr={[1, 1.75]}
             // Page scrolling moves the canvas without changing its dimensions.
             resize={{ scroll: false }}
@@ -97,6 +99,7 @@ export function ImmersiveExplorer({
               enablePan={false}
               maxPolarAngle={Math.PI / 2}
               minDistance={5}
+              onStart={() => setHasInteracted(true)}
             />
             <Suspense
               fallback={
@@ -112,6 +115,16 @@ export function ImmersiveExplorer({
               </Bounds>
             </Suspense>
           </Canvas>
+          {!hasInteracted && (
+            <div
+              className={styles.gestureHint}
+              role="img"
+              aria-label="Drag to rotate. Scroll or pinch to zoom."
+            >
+              <span aria-hidden="true">↻</span>
+              <span aria-hidden="true">↔</span>
+            </div>
+          )}
         </CanvasErrorBoundary>
       </div>
 

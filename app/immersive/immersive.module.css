@@ -30,9 +30,34 @@
 }
 
 .viewer {
+  position: relative;
   /* height: clamp(380px, 52vw, 610px); */
   height: clamp(280px, 35vw, 400px);
   overflow: hidden;
+}
+
+.gestureHint {
+  position: absolute;
+  inset: auto 8px 12px;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin: 0 auto;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 12px;
+  border: 1px solid #53637b;
+  border-radius: 12px;
+  background: #0a1426eb;
+  color: #f8fafc;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.gestureHint [aria-hidden] {
+  color: #a5eaf7;
+  font-size: 0.95rem;
 }
 
 .viewerMessage {

@@ -63,6 +63,13 @@
     "showChart": true
   },
   {
+    "symbol": "FORM",
+    "name": "FormFactor, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/formfactor--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
     "symbol": "QNT",
     "name": "Quantinuum Inc.",
     "logoUrl": "https://s3-symbol-logo.tradingview.com/quantinuum--big.svg",

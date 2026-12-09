@@ -240,6 +240,16 @@
       "summary": "Manufactures high-precision photomasks essential for patterning integrated circuits, photonics, and quantum chips."
     },
     {
+      "ticker": "FORM",
+      "exchange": "NASDAQ",
+      "name": "FormFactor, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "cryogenics-cooling",
+      "secondaryCategories": [],
+      "modality": "Dilution Refrigeration",
+      "summary": "Supplies millikelvin dilution refrigerators and 4 K probe stations for testing superconducting devices."
+    },
+    {
       "ticker": "IBM",
       "exchange": "NYSE",
       "name": "International Business Machines Corporation",

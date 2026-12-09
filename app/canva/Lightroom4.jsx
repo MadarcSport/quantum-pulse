@@ -19,12 +19,12 @@ export default memo(function Lightroom4() {
           intensity={4}
         />
         {/* A dimmer reflection on the right gives dark housings some shape. */}
-        <Lightformer position={[5, 1.5, 2]} scale={[3, 4]} intensity={1.2} />
+        <Lightformer position={[5, 1.5, 2]} scale={[3, 4]} intensity={2.2} />
       </Environment>
       <hemisphereLight
         skyColor="#f3f6ff"
         groundColor="#343942"
-        intensity={0.3}
+        intensity={0.6}
       />
     </>
   );

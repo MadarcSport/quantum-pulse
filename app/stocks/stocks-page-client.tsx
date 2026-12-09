@@ -135,11 +135,6 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
   return (
     <section style={{ display: "grid", gap: 8 }}>
       <section className={styles.industrySection} aria-label="Industry sector filter">
-        <h2>Explore by industry sector</h2>
-        <p>
-          Select a sector on the board or use the menus to filter the stock
-          cards below. Drag to rotate and scroll or pinch to zoom.
-        </p>
         <ImmersiveExplorer
           selection={industrySelection}
           onSelectionChange={(selection) => {
