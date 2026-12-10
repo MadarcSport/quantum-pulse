@@ -10,7 +10,7 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Stocks",
+  title: "Quantum-Sector",
   description: "A Next.js project built with React and TypeScript.",
 };
 

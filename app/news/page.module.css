@@ -172,30 +172,11 @@
   font-weight: 700;
 }
 
-.infoBox {
-  display: grid;
-  gap: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 20px;
-  background: rgba(15, 23, 42, 0.55);
-  padding: 20px;
-}
-
-.infoTitle {
-  margin: 0;
-  color: #f8fafc;
-  font-size: 1.2rem;
-}
-
-.infoText {
-  margin: 0;
-  color: #cbd5e1;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.inlineCode {
-  color: #f8fafc;
+.paginationLinks a {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 8px;
+  text-decoration: none;
 }
 
 .disclaimer {
@@ -224,14 +205,6 @@
 
 @media (max-width: 640px) {
   .bannerWrap {
-    width: 100%;
-    height: clamp(220px, 52vw, 230px);
-    aspect-ratio: auto;
     margin-top: 28px;
-  }
-
-  .bannerImage {
-    object-fit: cover;
-    object-position: center;
   }
 }
