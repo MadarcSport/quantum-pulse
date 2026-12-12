@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import { BrandLogo } from "./components/brand-logo";
 import { PersistentHeroCanvas } from "./components/persistent-hero-canvas";
@@ -130,6 +131,7 @@ export default function RootLayout({
             <SiteFooter />
           </>
         )}
+        <Analytics />
       </body>
     </html>
   );
