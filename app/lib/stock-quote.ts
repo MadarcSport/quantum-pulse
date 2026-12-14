@@ -16,9 +16,11 @@ export type StockCmfMetrics = {
   cmf7d: number | null;
   cmf7dAvg90d: number | null;
   mfVelocity: number | null;
+  dataThrough: string | null;
 };
 
 type OhlcvPoint = {
+  tradingDate: string | null;
   high: number;
   low: number;
   close: number;
@@ -1029,6 +1031,7 @@ async function fetchYahooDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
       }
 
       points.push({
+        tradingDate: Number.isFinite(timestamp) ? getNyDateKeyFromEpoch(Number(timestamp)) : null,
         high: Number(high),
         low: Number(low),
         close: Number(close),
@@ -1052,6 +1055,7 @@ async function fetchNasdaqDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
   return rows
     .filter((row) => !isIncompleteCurrentNasdaqDailyRow(row))
     .map((row) => ({
+      tradingDate: parseNasdaqDateKey(row.date),
       high: parseNasdaqNumber(row.high ?? ""),
       low: parseNasdaqNumber(row.low ?? ""),
       close: parseNasdaqNumber(row.close ?? ""),
@@ -1149,6 +1153,7 @@ function getCmfMetrics(points: OhlcvPoint[]): StockCmfMetrics {
     cmf7d,
     cmf7dAvg90d,
     mfVelocity,
+    dataThrough: points.at(-1)?.tradingDate ?? null,
   };
 }
 
@@ -1169,6 +1174,7 @@ export async function fetchCmfMetrics(
     cmf7d: null,
     cmf7dAvg90d: null,
     mfVelocity: null,
+    dataThrough: null,
   };
 }
 

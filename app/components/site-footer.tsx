@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+const linkStyle = {
+  color: "#cbd5e1",
+  fontSize: 14,
+  fontWeight: 600,
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
+};
+
 export function SiteFooter() {
   return (
     <footer
@@ -17,18 +25,13 @@ export function SiteFooter() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          gap: 20,
         }}
       >
-        <Link
-          href="/privacy"
-          style={{
-            color: "#cbd5e1",
-            fontSize: 14,
-            fontWeight: 600,
-            textDecoration: "underline",
-            textUnderlineOffset: 3,
-          }}
-        >
+        <Link href="/contact" style={linkStyle}>
+          Contact us
+        </Link>
+        <Link href="/privacy" style={linkStyle}>
           Privacy Policy
         </Link>
       </div>

@@ -50,6 +50,9 @@ export default function PrivacyPage() {
           Effective date: June 10, 2026
         </p>
         <p style={{ margin: "8px 0 0", color: "#94a3b8", lineHeight: 1.7 }}>
+          Cookies and browser storage section updated December 14, 2026.
+        </p>
+        <p style={{ margin: "8px 0 0", color: "#94a3b8", lineHeight: 1.7 }}>
           This template is provided for operational use and should be reviewed
           by qualified legal counsel before public launch.
         </p>
@@ -81,6 +84,10 @@ export default function PrivacyPage() {
           <li>
             Cookie and session information used to keep you signed in and
             protect account access.
+          </li>
+          <li>
+            Contact form details: your name, email address, and message. Brevo
+            delivers your message to our inbox so we can respond.
           </li>
         </ul>
       </section>
@@ -163,14 +170,41 @@ export default function PrivacyPage() {
         </ul>
       </section>
 
-      <section style={sectionStyle}>
+      <section id="cookies" style={sectionStyle}>
         <h2 style={headingStyle}>10. Cookies and Similar Technologies</h2>
-        <p style={paragraphStyle}>
-          We use necessary cookies and similar technologies for authentication,
-          security, and core functionality. If optional cookies are introduced,
-          we will update this policy and provide suitable controls where
-          required.
-        </p>
+        <ul style={listStyle}>
+          <li>
+            <strong>Sign-in and security.</strong> Clerk stores authentication
+            data when its sign-in service loads, including before you sign in.
+            This includes the <code>__client_uat</code> and
+            {" "}<code>__clerk_db_jwt</code> cookies and the
+            {" "}<code>__clerk_environment</code> local storage entry. When you
+            sign in, Clerk uses a session cookie to keep you signed in. Cloudflare
+            also sets security cookies (<code>__cf_bm</code> and
+            {" "}<code>_cfuvid</code>) on Clerk domains. Clearing authentication
+            cookies may sign you out. See{" "}
+            <a href="https://clerk.com/docs/guides/how-clerk-works/cookies">
+              Clerk&apos;s cookie documentation
+            </a>.
+          </li>
+          <li>
+            <strong>Display preferences.</strong> When you switch between clear
+            and dark mode in a stock chart or news article, we save your choice
+            in your browser&apos;s local storage. The preference has no automatic
+            expiry. You can change it using the same display control or remove
+            it by clearing this site&apos;s data in your browser settings.
+          </li>
+          <li>
+            <strong>Audience measurement.</strong> We use Vercel Web Analytics
+            to count visits and see which pages are read. Page-view information
+            includes the page URL and may include the referring site. Vercel
+            describes this service as operating without cookies and using an
+            identifier derived from the request that resets daily. See{" "}
+            <a href="https://vercel.com/docs/analytics/privacy-policy">
+              Vercel&apos;s Web Analytics privacy documentation
+            </a>.
+          </li>
+        </ul>
       </section>
 
       <section style={sectionStyle}>
@@ -204,7 +238,7 @@ export default function PrivacyPage() {
         <p style={paragraphStyle}>
           To submit privacy requests, contact us at:
           <br />
-          <code>privacy@your-domain.example</code>
+          <a href="mailto:contact@quantum-sector.com">contact@quantum-sector.com</a>
         </p>
       </section>
 

@@ -5,15 +5,15 @@ import { calculateStockWeather } from "../lib/stock-forecast";
 import styles from "./stock-forecast-card.module.css";
 
 type StockForecastCardProps = {
-  volumeSurgePct: number | null;
   cmfSpread: number | null;
   mfVelocity: number | null;
+  dataThrough: string | null;
 };
 
 export function StockForecastCard({
-  volumeSurgePct,
   cmfSpread,
   mfVelocity,
+  dataThrough,
 }: StockForecastCardProps) {
   const [isVelocityHelpOpen, setIsVelocityHelpOpen] = useState(false);
 
@@ -35,71 +35,51 @@ export function StockForecastCard({
     };
   }, [isVelocityHelpOpen]);
 
-  if (volumeSurgePct === null || cmfSpread === null || mfVelocity === null) {
-    return (
-      <section className={styles.card} aria-label="Stock weather forecast">
-        <div className={styles.header}>
-          <span className={`${styles.iconWrap} ${styles.cloudy}`}>
-            <CloudyIcon className={styles.icon} />
-          </span>
-          <div className={styles.titleBlock}>
-            <p className={styles.title}>Cloudy: Insufficient Signal</p>
-            <div className={styles.metaRow}>
-              <p className={styles.tag}>Stock Weather Forecast</p>
-              <span className={styles.velocityBadge}>MF Velocity N/A</span>
-            </div>
-          </div>
-        </div>
-
-        <p className={styles.disclaimer}>
-          Experimental synthesis of volume and money-flow data for education
-          only. Not live forecasting or trade advice.
-        </p>
-      </section>
-    );
-  }
-
-  const forecast = calculateStockWeather(volumeSurgePct, cmfSpread, mfVelocity);
+  const snapshot = cmfSpread !== null && mfVelocity !== null
+    ? calculateStockWeather(cmfSpread, mfVelocity)
+    : { weather: "cloudy", headline: "Insufficient money-flow data" } as const;
+  const WeatherIcon = { sunny: SunnyIcon, rainy: RainyIcon, cloudy: CloudyIcon }[snapshot.weather];
 
   return (
-    <section className={styles.card} aria-label="Stock weather forecast">
+    <section className={styles.card} aria-label="Money Flow Snapshot">
       <div className={styles.header}>
-        <span className={`${styles.iconWrap} ${styles[forecast.weather]}`}>
-          {forecast.weather === "sunny" ? (
-            <SunnyIcon className={styles.icon} />
-          ) : forecast.weather === "rainy" ? (
-            <RainyIcon className={styles.icon} />
-          ) : (
-            <CloudyIcon className={styles.icon} />
-          )}
+        <span className={`${styles.iconWrap} ${styles[snapshot.weather]}`}>
+          <WeatherIcon className={styles.icon} />
         </span>
         <div className={styles.titleBlock}>
-          <div className={styles.titleRow}>
-            <p className={styles.title}>{forecast.headline}</p>
-            <div className={styles.velocityWrap}>
-              <span className={styles.velocityBadge}>
-                MF Velocity {toSigned(mfVelocity, 1)}%
-              </span>
-              <button
-                type="button"
-                className={styles.helpIconButton}
-                onClick={() => setIsVelocityHelpOpen(true)}
-                aria-label="Explain MF Velocity"
-              >
-                ?
-              </button>
-            </div>
-          </div>
-          <p className={styles.tag}>Stock Weather Forecast</p>
+          <p className={styles.tag}>Money Flow Snapshot</p>
+          <p className={styles.title}>{snapshot.headline}</p>
+          {dataThrough ? (
+            <p className={styles.tag}>
+              Daily data through <time dateTime={dataThrough}>{dataThrough}</time>
+            </p>
+          ) : null}
         </div>
       </div>
-      <p className={styles.disclaimer}>{forecast.disclaimer}</p>
+      <p className={styles.disclaimer}>
+        This experimental indicator summarizes recent buying and selling pressure
+        using historical price and volume data. For educational use only. It
+        does not predict future prices or provide a trade recommendation.
+      </p>
+      <div className={styles.velocityWrap}>
+        <span className={styles.velocityBadge}>
+          Change in money-flow indicator {mfVelocity === null ? "N/A" : `${toSigned(mfVelocity, 1)}%`}
+        </span>
+        <button
+          type="button"
+          className={styles.helpIconButton}
+          onClick={() => setIsVelocityHelpOpen(true)}
+          aria-label="Explain change in money-flow indicator"
+        >
+          ?
+        </button>
+      </div>
 
       {isVelocityHelpOpen ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="MF Velocity explanation"
+          aria-label="Change in money-flow indicator explanation"
           className={styles.helpOverlay}
           onClick={() => setIsVelocityHelpOpen(false)}
         >
@@ -108,7 +88,7 @@ export function StockForecastCard({
             onClick={(event) => event.stopPropagation()}
           >
             <div className={styles.helpHeader}>
-              <h3 className={styles.helpTitle}>MF Velocity (14d, shift 5d)</h3>
+              <h3 className={styles.helpTitle}>Change in money-flow indicator</h3>
               <button
                 type="button"
                 className={styles.helpCloseButton}
@@ -119,12 +99,13 @@ export function StockForecastCard({
             </div>
 
             <p className={styles.helpText}>
-              MF Velocity compares the latest CMF14 window to a CMF14 window
-              that ends 5 trading days earlier.
+              We compare Chaikin Money Flow over the latest 14 trading days
+              with a 14-day window that ended five trading days earlier.
             </p>
             <p className={styles.helpText}>
-              It is shown as a percent change. Positive means strengthening
-              money flow, negative means weakening.
+              Positive values indicate strengthening money flow and negative
+              values indicate weakening money flow. A small earlier reading
+              can produce a large percentage change in the indicator.
             </p>
           </div>
         </div>

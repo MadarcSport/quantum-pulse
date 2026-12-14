@@ -300,9 +300,9 @@ export function StockSnapshotSection({
                 ) : null}
               </p>
               <StockForecastCard
-                volumeSurgePct={volumeDeltaPct}
                 cmfSpread={cmfDelta}
                 mfVelocity={cmfMetrics.mfVelocity}
+                dataThrough={cmfMetrics.dataThrough}
               />
             </div>
           </>
