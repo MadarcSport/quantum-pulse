@@ -308,7 +308,12 @@ export function ArticleReader({ article }: ArticleReaderProps) {
           ) : null}
 
           <div
-            style={{ display: "grid", gap: 18, fontSize: 18, lineHeight: 1.8 }}
+            style={{
+              display: "grid",
+              gap: 18,
+              fontSize: "clamp(16px, 3.8vw, 18px)",
+              lineHeight: 1.8,
+            }}
           >
             {article.intro ? (
               <p style={{ margin: 0, color: introColor }}>{article.intro}</p>

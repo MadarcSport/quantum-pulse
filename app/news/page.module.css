@@ -19,7 +19,8 @@
 
 .bannerWrap {
   position: relative;
-  width: 100%;
+  width: min(100%, 1040px);
+  margin-inline: auto;
   aspect-ratio: 1200 / 480;
   border-radius: 20px;
   overflow: hidden;
@@ -206,5 +207,10 @@
 @media (max-width: 640px) {
   .bannerWrap {
     margin-top: 28px;
+    aspect-ratio: 2.1 / 1;
+  }
+
+  .bannerImage {
+    object-fit: cover;
   }
 }
