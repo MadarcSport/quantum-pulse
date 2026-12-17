@@ -8,7 +8,7 @@ inlineImageAlt: "Editorial illustration of a fiber-coupled photonic chip on a la
 ---
 
 France Advances Three Companies in Its National Quantum Program
-December 26, 2026 |
+December 16, 2026 |
 
 France selected Alice & Bob, Quandela and Quobly for the second phase of PROQCIMA, its program to develop fault-tolerant quantum computers designed and built in France. The December 11 decision keeps three hardware approaches in contention and raises the program's 2032 target from 128 to 1,024 logical qubits.
 
