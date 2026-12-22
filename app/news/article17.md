@@ -1,6 +1,6 @@
 ---
-thumbnailImageUrl: "/news/ibm-falcon-testbed-cover.webp"
-thumbnailImageAlt: "Editorial illustration of a dilution refrigerator beside instrument racks in a quantum hardware lab"
+thumbnailImageUrl: "/news/ibm-falcon-chip-inline.webp"
+thumbnailImageAlt: "Editorial illustration of a chip in a metal sample holder with coaxial cables on a laboratory workbench"
 heroImageUrl: "/news/ibm-falcon-testbed-cover.webp"
 heroImageAlt: "Editorial illustration of a dilution refrigerator beside instrument racks in a quantum hardware lab"
 inlineImageUrl: "/news/ibm-falcon-chip-inline.webp"
