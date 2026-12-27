@@ -16,7 +16,7 @@ export default function EbookPage() {
       >
         <div className={styles.bannerWrap}>
           <Image
-            src="https://res.cloudinary.com/db7i9febj/image/upload/v1783752419/2TRbookCoverMockUp_xceelm.png"
+            src="https://res.cloudinary.com/db7i9febj/image/upload/v1798408996/Quantum-pulse-222_ys8ctc.png"
             alt="Quantum ebook preview banner"
             fill
             sizes="100vw"

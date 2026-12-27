@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./news-preview-section.module.css";
 
 const EBOOK_BANNER_IMAGE_URL =
-  "https://res.cloudinary.com/db7i9febj/image/upload/v1783752419/2TRbookCoverMockUp_xceelm.png";
+  "https://res.cloudinary.com/db7i9febj/image/upload/v1798408996/Quantum-pulse-222_ys8ctc.png";
 
 export function EbookPreviewSection() {
   return (
