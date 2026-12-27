@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Quantum Pulse",
-  description: "Privacy policy for Quantum Pulse.",
+  alternates: { canonical: "https://www.quantum-sector.com/privacy" },
+  title: "Privacy Policy | Quantum Sector",
+  description: "Privacy policy for Quantum Sector.",
 };
 
 const sectionStyle = {
@@ -47,136 +48,65 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p style={{ margin: 0, color: "#94a3b8", lineHeight: 1.7 }}>
-          Effective date: June 10, 2026
-        </p>
-        <p style={{ margin: "8px 0 0", color: "#94a3b8", lineHeight: 1.7 }}>
-          Cookies and browser storage section updated December 14, 2026.
-        </p>
-        <p style={{ margin: "8px 0 0", color: "#94a3b8", lineHeight: 1.7 }}>
-          This template is provided for operational use and should be reviewed
-          by qualified legal counsel before public launch.
+          Last updated December 25, 2026
         </p>
       </header>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>1. Who We Are</h2>
+        <h2 style={headingStyle}>1. Who manages your data</h2>
         <p style={paragraphStyle}>
-          Quantum Pulse ("we", "us", "our") provides stock and market-related
-          information through this website and related services (the "Service").
+          Quantum Sector publishes news, market data and educational material about quantum technology. For questions about the use of your data, contact the site operator at <a href="mailto:contact@quantum-sector.com">contact@quantum-sector.com</a>.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>2. Information We Collect</h2>
-        <ul style={listStyle}>
-          <li>
-            Account information: identifiers from authentication providers,
-            including email address and user ID.
-          </li>
-          <li>
-            Usage information: pages visited, interactions, approximate request
-            times, and technical diagnostics.
-          </li>
-          <li>
-            Device and network information: browser type, operating system,
-            language, IP address, and similar metadata.
-          </li>
-          <li>
-            Cookie and session information used to keep you signed in and
-            protect account access.
-          </li>
-          <li>
-            Contact form details: your name, email address, and message. Brevo
-            delivers your message to our inbox so we can respond.
-          </li>
-        </ul>
-      </section>
-
-      <section style={sectionStyle}>
-        <h2 style={headingStyle}>3. How We Use Information</h2>
-        <ul style={listStyle}>
-          <li>Provide, maintain, and secure the Service.</li>
-          <li>Authenticate users and prevent abuse or fraudulent activity.</li>
-          <li>Diagnose performance issues and improve product quality.</li>
-          <li>Comply with legal obligations and enforce our Terms.</li>
-        </ul>
-      </section>
-
-      <section style={sectionStyle}>
-        <h2 style={headingStyle}>4. Legal Bases (Where Applicable)</h2>
+        <h2 style={headingStyle}>2. Browsing the site</h2>
         <p style={paragraphStyle}>
-          Where required by law, we process personal information on the basis of
-          contract performance, legitimate interests (service security and
-          improvement), legal obligations, and consent where specifically
-          requested.
+          When you open a page, Vercel hosts the content and processes technical information such as your IP address, browser, requested URL and request time. We use this information to deliver pages, investigate errors and protect the site against abuse. Our legitimate interests are keeping the site secure and understanding how readers use it.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>5. Third-Party Services</h2>
+        <h2 style={headingStyle}>3. Accounts and Google sign-in</h2>
         <p style={paragraphStyle}>
-          We use service providers to operate the Service, such as:
+          Clerk manages accounts and sessions. We use your email address and account identifier to provide the account you request. If you choose Google sign-in, Google shares an identifier, your email address and basic profile details such as your name and picture with Clerk. We use them to identify your account and display your profile. Google sign-in does not give us access to your Gmail messages.
         </p>
-        <ul style={listStyle}>
-          <li>Authentication provider: Clerk.</li>
-          <li>Infrastructure and hosting provider(s).</li>
-          <li>Market data/news providers where applicable.</li>
-        </ul>
         <p style={paragraphStyle}>
-          These providers may process data under their own privacy notices and
-          contractual safeguards.
+          You can disconnect Quantum Sector in <a href="https://myaccount.google.com/connections">your Google account</a>. Removing access does not delete your Quantum Sector account. Contact us if you also want your account deleted.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>6. Data Retention</h2>
+        <h2 style={headingStyle}>4. Ebook and newsletter</h2>
         <p style={paragraphStyle}>
-          We retain personal information only as long as reasonably necessary
-          for account operations, legal compliance, dispute resolution, and
-          security obligations. Retention periods may vary by data type and
-          applicable law.
+          We use Brevo to email the ebook you request. Newsletter signup is optional and separate. If you opt in, we send a confirmation link and use your address for newsletters once you confirm. You can withdraw consent at any time using the unsubscribe link in an email.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>7. Data Sharing</h2>
+        <h2 style={headingStyle}>5. Support and sharing</h2>
         <p style={paragraphStyle}>
-          We do not sell personal information. We may disclose information to
-          service providers, legal authorities when required, or in connection
-          with business transfers (such as merger or acquisition), subject to
-          legal protections.
+          IONOS forwards messages sent to our contact address to an inbox hosted by Google. We use your contact details and message to respond. Please do not send passwords or verification codes.
+        </p>
+        <p style={paragraphStyle}>
+          We do not sell personal information. We share data with the providers described here to operate the site and with authorities when required by law. Providers may process data outside the European Economic Area. Contact us for details about applicable safeguards or to request a copy.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>8. International Transfers</h2>
+        <h2 style={headingStyle}>6. Retention</h2>
         <p style={paragraphStyle}>
-          Your information may be processed in countries other than your own.
-          Where required, we apply appropriate safeguards for cross-border data
-          transfers.
+          We keep account details while your account is active and newsletter details until you unsubscribe. We may retain a record of your opt-out to respect it. We keep support correspondence and security records as needed to resolve requests or incidents. We may keep specific records longer to meet legal obligations or handle a dispute.
         </p>
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>9. Your Rights</h2>
-        <p style={paragraphStyle}>
-          Depending on your location, you may have rights to:
-        </p>
-        <ul style={listStyle}>
-          <li>Access and receive a copy of your personal information.</li>
-          <li>Request correction or deletion of personal information.</li>
-          <li>Object to or restrict certain processing.</li>
-          <li>Withdraw consent where processing is based on consent.</li>
-        </ul>
-      </section>
-
-      <section id="cookies" style={sectionStyle}>
-        <h2 style={headingStyle}>10. Cookies and Similar Technologies</h2>
+        <h2 style={headingStyle}>7. Cookies and browser storage</h2>
         <ul style={listStyle}>
           <li>
             <strong>Sign-in and security.</strong> Clerk stores authentication
             data when its sign-in service loads, including before you sign in.
-            This includes the <code>__client_uat</code> and
+            Depending on the environment this can include the <code>__client_uat</code> and
             {" "}<code>__clerk_db_jwt</code> cookies and the
             {" "}<code>__clerk_environment</code> local storage entry. When you
             sign in, Clerk uses a session cookie to keep you signed in. Cloudflare
@@ -208,37 +138,9 @@ export default function PrivacyPage() {
       </section>
 
       <section style={sectionStyle}>
-        <h2 style={headingStyle}>11. Security</h2>
+        <h2 style={headingStyle}>8. Your choices and rights</h2>
         <p style={paragraphStyle}>
-          We use reasonable technical and organizational safeguards to protect
-          information. No system is fully secure, and we cannot guarantee
-          absolute security.
-        </p>
-      </section>
-
-      <section style={sectionStyle}>
-        <h2 style={headingStyle}>12. Children's Privacy</h2>
-        <p style={paragraphStyle}>
-          The Service is not directed to children under the age threshold set by
-          applicable law in your jurisdiction. We do not knowingly collect
-          personal information from children in violation of applicable law.
-        </p>
-      </section>
-
-      <section style={sectionStyle}>
-        <h2 style={headingStyle}>13. Changes to This Policy</h2>
-        <p style={paragraphStyle}>
-          We may update this Privacy Policy from time to time. We will revise
-          the effective date and provide notice where required by law.
-        </p>
-      </section>
-
-      <section style={sectionStyle}>
-        <h2 style={headingStyle}>14. Contact</h2>
-        <p style={paragraphStyle}>
-          To submit privacy requests, contact us at:
-          <br />
-          <a href="mailto:contact@quantum-sector.com">contact@quantum-sector.com</a>
+          Write to <a href="mailto:contact@quantum-sector.com">contact@quantum-sector.com</a> to request access, correction, erasure, restriction or a portable copy of your data, or to object to processing based on legitimate interests. We may need to verify your identity. Withdrawing consent does not affect earlier processing. You can also complain to your local data protection authority or the <a href="https://www.cnil.fr/fr/plaintes">CNIL in France</a>.
         </p>
       </section>
 
