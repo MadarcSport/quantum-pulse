@@ -26,10 +26,11 @@
       "slug": "cryogenic-cooling-systems",
       "name": "Cryogenic & Cooling Systems",
       "shortName": "Cryogenics",
-      "description": "Dilution refrigerators and ultra-low temperature hardware maintaining milli-Kelvin environments for superconducting QPUs.",
+      "description": "Dilution refrigerators, cryogenic cooling plants and liquid helium infrastructure for low-temperature computing and research.",
       "modalities": [
         "Dilution Refrigeration",
-        "Cryogenic Thermal Management"
+        "Cryogenic Thermal Management",
+        "Liquid Helium Supply"
       ],
       "colorToken": "#06B6D4",
       "sortOrder": 2
@@ -102,6 +103,19 @@
       ],
       "colorToken": "#6366F1",
       "sortOrder": 7
+    },
+    {
+      "id": "facilities-engineering",
+      "slug": "quantum-facilities-engineering",
+      "name": "Quantum Facilities & Engineering",
+      "shortName": "Facilities & Engineering",
+      "description": "Design, engineering and construction oversight for quantum computing facilities.",
+      "modalities": [
+        "Facility Design",
+        "Construction Management"
+      ],
+      "colorToken": "#EC4899",
+      "sortOrder": 8
     }
   ],
   "tickers": [
@@ -250,6 +264,26 @@
       "summary": "Supplies millikelvin dilution refrigerators and 4 K probe stations for testing superconducting devices."
     },
     {
+      "ticker": "LIN",
+      "exchange": "NASDAQ",
+      "name": "Linde plc",
+      "isPurePlay": false,
+      "primaryCategory": "cryogenics-cooling",
+      "secondaryCategories": [],
+      "modality": "Cryogenic Thermal Management",
+      "summary": "Linde Engineering contracted to supply a 4 K cooling plant for PsiQuantum's photonic quantum computer in Brisbane."
+    },
+    {
+      "ticker": "APD",
+      "exchange": "NYSE",
+      "name": "Air Products and Chemicals, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "cryogenics-cooling",
+      "secondaryCategories": [],
+      "modality": "Liquid Helium Supply",
+      "summary": "Supplies liquid helium for low-temperature research and manufactures cryogenic storage and transport equipment through Gardner Cryogenics."
+    },
+    {
       "ticker": "IBM",
       "exchange": "NYSE",
       "name": "International Business Machines Corporation",
@@ -334,6 +368,118 @@
       ],
       "modality": "Hybrid Quantum-Classical Computing",
       "summary": "Supplies CPUs, GPUs, and FPGAs for hybrid quantum-classical computing and collaborates with IBM on quantum-centric supercomputing."
+    },
+    {
+      "ticker": "IQMX",
+      "exchange": "NASDAQ",
+      "name": "IQM Quantum Computers Plc",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "cloud-hpc"
+      ],
+      "modality": "Superconducting",
+      "summary": "Builds superconducting quantum computers for on-site deployment and offers cloud access through IQM Resonance."
+    },
+    {
+      "ticker": "PSQL",
+      "exchange": "NASDAQ",
+      "name": "Pasqal Holding SA",
+      "isPurePlay": true,
+      "primaryCategory": "core-hardware",
+      "secondaryCategories": [
+        "cloud-hpc"
+      ],
+      "modality": "Neutral Atom",
+      "summary": "Develops neutral-atom quantum processors and integrates them with supercomputers and cloud platforms."
+    },
+    {
+      "ticker": "COHR",
+      "exchange": "NYSE",
+      "name": "Coherent Corp.",
+      "isPurePlay": false,
+      "primaryCategory": "photonics-optics",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Precision Lasers",
+      "summary": "Offers lasers for trapping, controlling and reading out atomic qubits, alongside quantum-grade diamond for sensing."
+    },
+    {
+      "ticker": "IPGP",
+      "exchange": "NASDAQ",
+      "name": "IPG Photonics Corporation",
+      "isPurePlay": false,
+      "primaryCategory": "photonics-optics",
+      "secondaryCategories": [],
+      "modality": "Precision Lasers",
+      "summary": "Develops single-frequency fiber lasers and amplifiers specifically for quantum computing."
+    },
+    {
+      "ticker": "GFS",
+      "exchange": "NASDAQ",
+      "name": "GlobalFoundries Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "photonics-optics",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Integrated Photonics",
+      "summary": "Develops and manufactures silicon photonic circuits for PsiQuantum's quantum computers."
+    },
+    {
+      "ticker": "KEYS",
+      "exchange": "NYSE",
+      "name": "Keysight Technologies, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "enabling-infrastructure",
+      "secondaryCategories": [],
+      "modality": "Control Electronics",
+      "summary": "Supplies the Quantum Control System used in Fujitsu and RIKEN's 256-qubit quantum computer."
+    },
+    {
+      "ticker": "ADI",
+      "exchange": "NASDAQ",
+      "name": "Analog Devices, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "enabling-infrastructure",
+      "secondaryCategories": [],
+      "modality": "Control Electronics",
+      "summary": "Develops Apollo MxFE radio-frequency converters that generate qubit control signals and capture measurement signals."
+    },
+    {
+      "ticker": "CDNS",
+      "exchange": "NASDAQ",
+      "name": "Cadence Design Systems, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "software-applications",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Quantum Chip Design",
+      "summary": "Provides chip design, simulation and verification software that Equal1 uses to develop silicon quantum computers."
+    },
+    {
+      "ticker": "SNPS",
+      "exchange": "NASDAQ",
+      "name": "Synopsys, Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "software-applications",
+      "secondaryCategories": [
+        "enabling-infrastructure"
+      ],
+      "modality": "Quantum Chip Design",
+      "summary": "Applies QuantumATK modeling software to qubit design research and develops design methods for cryogenic control circuits."
+    },
+    {
+      "ticker": "J",
+      "exchange": "NYSE",
+      "name": "Jacobs Solutions Inc.",
+      "isPurePlay": false,
+      "primaryCategory": "facilities-engineering",
+      "secondaryCategories": [],
+      "modality": "Construction Management",
+      "summary": "Oversees design and construction on behalf of PsiQuantum for its quantum computing facility in Chicago."
     }
   ]
 }

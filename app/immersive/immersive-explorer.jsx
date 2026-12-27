@@ -9,6 +9,7 @@ import Lightroom4 from "../canva/Lightroom4";
 import { QuantumPulse } from "../canva/QuantumPulse";
 import taxonomy from "../data/quantum-taxonomy.json";
 import stocks from "../data/stocks.json";
+import { SegmentPulse } from "./segment-pulse";
 import styles from "./immersive.module.css";
 
 const coreHardwareId = "core-hardware";
@@ -172,6 +173,9 @@ export function ImmersiveExplorer({
             ? "No stocks in the watchlist match this selection."
             : `${matchingStocks.length} ${matchingStocks.length === 1 ? "stock" : "stocks"}`}
         </p>
+        {matchingStocks.length > 0 && (
+          <SegmentPulse symbols={matchingStocks.map(({ symbol }) => symbol)} />
+        )}
         {showStockList && (
           <ul className={styles.stocks}>
             {matchingStocks.map(({ symbol, name }) => (

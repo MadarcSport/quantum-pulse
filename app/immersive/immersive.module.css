@@ -104,6 +104,121 @@
   font-size: 0.875rem;
 }
 
+.pulse {
+  margin-bottom: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #33425a;
+  color: #c1d1e6;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heading h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.help,
+.guide button {
+  border: 1px solid #568599;
+  background: #102d41;
+  color: #a5f3fc;
+  border-radius: 18px;
+  height: 34px;
+  min-width: 34px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.help:hover,
+.guide button:hover {
+  background: #20506a;
+}
+
+.guide {
+  margin: auto;
+  padding: 0 20px 16px;
+  width: min(540px, 92vw);
+  max-height: 82dvh;
+  border: 1px solid #52647e;
+  border-radius: 16px;
+  background: #111d31;
+  color: #d3deeb;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overscroll-behavior: contain;
+}
+
+.guide::backdrop {
+  background: #020617cc;
+}
+
+.guide .heading {
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+  background: #111d31;
+  border-bottom: 1px solid #33425a;
+}
+
+.guide button {
+  padding: 0 14px;
+}
+
+.guide h4 {
+  margin: 16px 0 0;
+  color: #a5f3fc;
+}
+
+.guide p {
+  margin: 6px 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 0.75rem;
+}
+
+.metrics div {
+  padding: 9px;
+  border-radius: 10px;
+  background: #0a1426;
+  overflow-wrap: anywhere;
+}
+
+.metrics dd,
+.trend {
+  margin: 0;
+}
+
+.metrics strong {
+  display: block;
+  margin: 5px 0;
+  font-size: 1.1rem;
+  color: #a5f3fc;
+}
+
+.trend {
+  font-size: 0.75rem;
+}
+
+.trend svg {
+  display: block;
+  width: 100%;
+  max-height: 120px;
+}
+
 .stocks {
   padding: 0;
   margin: 0;

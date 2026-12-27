@@ -16,6 +16,14 @@ industry menu to filter stock cards. The QPU sector also supports filtering by
 technology. These filters work together with the existing metric sort; choose
 All segments to see the full watchlist again.
 
+Segment Pulse on Stocks and Immersive uses the same daily market history
+as the stock CMF indicators. It shows median
+relative volume, CMF, money flow velocity and positive CMF breadth for the
+latest date in the selection, plus up to 90 calendar days of CMF history.
+Use **?** for calculations, examples and reporting coverage.
+In development, reloading the page bypasses the browser cache for Segment
+Pulse. Switching segments reuses the history already loaded on the page.
+
 ## Clerk production setup
 
 This app is prepared for Clerk with a custom production domain.

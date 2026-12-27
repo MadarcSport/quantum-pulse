@@ -70,6 +70,20 @@
     "showChart": true
   },
   {
+    "symbol": "LIN",
+    "name": "Linde plc",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/linde--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "APD",
+    "name": "Air Products and Chemicals, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/air-products-and-chemicals--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
     "symbol": "QNT",
     "name": "Quantinuum Inc.",
     "logoUrl": "https://s3-symbol-logo.tradingview.com/quantinuum--big.svg",
@@ -129,6 +143,76 @@
     "symbol": "AMD",
     "name": "Advanced Micro Devices, Inc.",
     "logoUrl": "https://s3-symbol-logo.tradingview.com/advanced-micro-devices--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "IQMX",
+    "name": "IQM Quantum Computers Plc",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/real-asset-acquisition--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "PSQL",
+    "name": "Pasqal Holding SA",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/bleichroeder-acquisition-ii--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "COHR",
+    "name": "Coherent Corp.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/coherent--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "IPGP",
+    "name": "IPG Photonics Corporation",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/ipg-photonics--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "GFS",
+    "name": "GlobalFoundries Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/globalfoundries--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "KEYS",
+    "name": "Keysight Technologies, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/keysight-technologies--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "ADI",
+    "name": "Analog Devices, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/analog-devices--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "CDNS",
+    "name": "Cadence Design Systems, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/cadence-design-systems--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "SNPS",
+    "name": "Synopsys, Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/synopsys--big.svg",
+    "enabled": true,
+    "showChart": true
+  },
+  {
+    "symbol": "J",
+    "name": "Jacobs Solutions Inc.",
+    "logoUrl": "https://s3-symbol-logo.tradingview.com/jacobs-engineering--big.svg",
     "enabled": true,
     "showChart": true
   }

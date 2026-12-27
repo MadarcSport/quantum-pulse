@@ -1157,17 +1157,36 @@ function getCmfMetrics(points: OhlcvPoint[]): StockCmfMetrics {
   };
 }
 
+async function fetchDailyHistory(symbol: string) {
+  const yahooPoints = await fetchYahooDailyOhlcv(symbol);
+  return yahooPoints.length >= 7 ? yahooPoints : fetchNasdaqDailyOhlcv(symbol);
+}
+
+export async function fetchPulseHistory(symbol: string, since: string) {
+  const points = await fetchDailyHistory(symbol);
+  return points.flatMap(({ tradingDate }, index) => {
+    if (!tradingDate || tradingDate < since || index < 6) return [];
+    const recent = points.slice(Math.max(0, index - 89), index + 1);
+    const week = recent.slice(-7);
+    const average = (bars: OhlcvPoint[]) =>
+      bars.reduce((sum, bar) => sum + bar.volume, 0) / bars.length;
+    const baseline = recent.length === 90 ? average(recent) : 0;
+    return [{
+      symbol,
+      tradingDate,
+      volumeDeltaPct: baseline > 0 ? (average(week) / baseline - 1) * 100 : null,
+      cmf7d: computeCmf(week),
+      mfVelocity: computeMoneyFlowVelocity(recent),
+    }];
+  });
+}
+
 export async function fetchCmfMetrics(
   symbol: string,
 ): Promise<StockCmfMetrics> {
-  const yahooPoints = await fetchYahooDailyOhlcv(symbol);
-  if (yahooPoints.length >= 7) {
-    return getCmfMetrics(yahooPoints);
-  }
-
-  const nasdaqPoints = await fetchNasdaqDailyOhlcv(symbol);
-  if (nasdaqPoints.length >= 7) {
-    return getCmfMetrics(nasdaqPoints);
+  const points = await fetchDailyHistory(symbol);
+  if (points.length >= 7) {
+    return getCmfMetrics(points);
   }
 
   return {
