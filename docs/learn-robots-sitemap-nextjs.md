@@ -60,7 +60,14 @@ Set this in production:
 NEXT_PUBLIC_SITE_URL=https://your-real-domain.com
 ```
 
-Without it, the scaffold falls back to `http://localhost:3000`.
+Article canonical links, the sitemap and robots.txt share this URL. Without it,
+the site uses the Vercel production or deployment URL, then the project fallback
+in production or `http://localhost:3000` in development.
+
+Each `/news/[slug]` page generates its title, description, social previews and
+`NewsArticle` JSON-LD from the Markdown headline, summary, date and image.
+After deploying, check that the canonical matches the sitemap entry and test
+the article URL in Google's Rich Results Test.
 
 ## How to verify locally
 
