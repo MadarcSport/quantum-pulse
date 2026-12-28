@@ -54,9 +54,6 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
           </div>
           <p className={styles.kicker}>Quantum Industry News</p>
           <h1 className={styles.heading}>Latest News In Quantum Computing</h1>
-          <p className={styles.description}>
-            Browse articles pages generated from markdown files. Try it.
-          </p>
         </header>
 
         <div id="articles" className={styles.newsGrid}>
