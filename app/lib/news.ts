@@ -5,6 +5,7 @@ export type NewsSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 };
 
 export type NewsArticle = {
@@ -345,6 +346,24 @@ function parseArticle(slug: string, markdown: string): NewsArticle {
       };
       sections.push(currentSection);
       continue;
+    }
+
+    if (
+      currentSection &&
+      !currentSection.table &&
+      blockLines.length >= 3 &&
+      blockLines.every((line) => /^\|.*\|$/.test(line))
+    ) {
+      const [headers, separator, ...rows] = blockLines.map((line) =>
+        line.slice(1, -1).split("|").map((cell) => cell.trim()),
+      );
+      if (
+        separator.every((cell) => /^-{3,}$/.test(cell)) &&
+        [separator, ...rows].every((row) => row.length === headers.length)
+      ) {
+        currentSection.table = { headers, rows };
+        continue;
+      }
     }
 
     if (isBulletBlock(blockLines)) {

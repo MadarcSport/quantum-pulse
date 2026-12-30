@@ -1,5 +1,20 @@
 # Performance
 
+## Stocks navigation
+
+Home and `/stocks` share a per-symbol Next.js data cache. After 60 seconds,
+the next read triggers revalidation; this is not a polling timer. A failed
+quote refresh leaves the previous successful entry available. The date on
+the card identifies the trading session. Development logs show elapsed
+milliseconds for each snapshot computed on a miss or refresh.
+
+The normal path derives the quote, volume averages and money-flow indicators
+from one year of Yahoo daily bars. The scheduled capture remains independent.
+The Stocks route starts all symbols for global sorting, but renders each
+visible card in its own Suspense boundary. Only sorting waits for the full
+matching set. Measure time from the navigation click to visible cards, not
+just response completion: off-page symbols may still be streaming.
+
 This note explains the main performance improvements made to the homepage and the 3D Canva scene.
 
 ## Goal

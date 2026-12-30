@@ -281,25 +281,27 @@ function formatDateTimeFromEpoch(epochSeconds: number): {
   };
 }
 
-function getNyDateKeyFromEpoch(epochSeconds: number): string {
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    timeZone: "America/New_York",
-  });
+const nyDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "America/New_York",
+});
 
-  return formatter.format(new Date(epochSeconds * 1000));
+function getNyDateKeyFromEpoch(epochSeconds: number): string {
+  return nyDateFormatter.format(epochSeconds * 1000);
 }
 
+const nyClockFormatter = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "America/New_York",
+});
+
 function getNyClock(): { day: number; hour: number; minute: number } {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "America/New_York",
-  }).formatToParts(new Date());
+  const parts = nyClockFormatter.formatToParts(new Date());
 
   const weekday = parts.find((part) => part.type === "weekday")?.value ?? "";
   const hour = Number(parts.find((part) => part.type === "hour")?.value);
@@ -386,9 +388,9 @@ function isIncompleteCurrentNasdaqDailyRow(row: { date?: string }): boolean {
   return parseNasdaqDateKey(row.date) === getTodayNyDateKey();
 }
 
-async function fetchYahooDailyQuote(
+async function fetchYahooDailyChart(
   symbol: string,
-): Promise<StockQuote | null> {
+): Promise<YahooChartResponse | null> {
   if (isYahooTemporarilyRateLimited()) {
     return null;
   }
@@ -418,7 +420,18 @@ async function fetchYahooDailyQuote(
       return null;
     }
 
-    const json = (await response.json()) as YahooChartResponse;
+    return await response.json();
+  } catch {
+    warnOnce(
+      `yahoo-daily-quote-exception-${normalizedSymbol}`,
+      `Yahoo daily quote request threw or timed out for ${normalizedSymbol}. Trying Yahoo live quote fallback.`,
+    );
+    return null;
+  }
+}
+
+function parseDailyQuote(normalizedSymbol: string, json: YahooChartResponse): StockQuote | null {
+  try {
     const result = json.chart?.result?.[0];
     const timestamps = result?.timestamp ?? [];
     const quote = result?.indicators?.quote?.[0];
@@ -516,8 +529,8 @@ async function fetchYahooDailyQuote(
     };
   } catch {
     warnOnce(
-      `yahoo-daily-quote-exception-${normalizedSymbol}`,
-      `Yahoo daily quote request threw or timed out for ${normalizedSymbol}. Trying Yahoo live quote fallback.`,
+      `yahoo-daily-parse-${normalizedSymbol}`,
+      `Invalid Yahoo daily quote for ${normalizedSymbol}. Trying Yahoo live quote fallback.`,
     );
     return null;
   }
@@ -823,18 +836,24 @@ async function fetchNasdaqHistoryRows(symbol: string): Promise<
   })();
 
   nasdaqHistoryRowsCache.set(normalizedSymbol, request);
-  return request;
+  try {
+    return await request;
+  } finally {
+    nasdaqHistoryRowsCache.delete(normalizedSymbol);
+  }
 }
 
 export async function fetchStockQuote(
   symbol: string,
 ): Promise<StockQuote | null> {
   const normalizedSymbol = symbol.toUpperCase();
-  const yahooDailyQuote = await fetchYahooDailyQuote(symbol);
-  if (yahooDailyQuote) {
-    return yahooDailyQuote;
-  }
+  const chart = await fetchYahooDailyChart(symbol);
+  const daily = chart && parseDailyQuote(normalizedSymbol, chart);
+  return daily ?? fetchFallbackQuote(symbol);
+}
 
+async function fetchFallbackQuote(symbol: string): Promise<StockQuote | null> {
+  const normalizedSymbol = symbol.toUpperCase();
   const yahooQuote = await fetchYahooQuote(symbol);
   if (yahooQuote) {
     return yahooQuote;
@@ -995,7 +1014,18 @@ async function fetchYahooDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
       return [];
     }
 
-    const json = (await response.json()) as YahooChartResponse;
+    return parseDailyHistory(normalizedSymbol, await response.json());
+  } catch {
+    warnOnce(
+      `yahoo-ohlcv-exception-${normalizedSymbol}`,
+      `Yahoo OHLCV request threw or timed out for ${normalizedSymbol}. Falling back to Nasdaq history.`,
+    );
+    return [];
+  }
+}
+
+function parseDailyHistory(normalizedSymbol: string, json: YahooChartResponse): OhlcvPoint[] {
+  try {
     const result = json.chart?.result?.[0];
     const quote = result?.indicators?.quote?.[0];
     const timestamps = result?.timestamp ?? [];
@@ -1011,17 +1041,18 @@ async function fetchYahooDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
     );
 
     const points: OhlcvPoint[] = [];
+    const unfinishedDate = isBeforeNyCloseOnWeekday() ? getTodayNyDateKey() : null;
 
     for (let i = 0; i < length; i += 1) {
       const timestamp = timestamps[i];
+      const tradingDate = Number.isFinite(timestamp) ? getNyDateKeyFromEpoch(timestamp) : null;
       const high = highs[i];
       const low = lows[i];
       const close = closes[i];
       const volume = volumes[i];
 
       if (
-        (Number.isFinite(timestamp) &&
-          isIncompleteCurrentNyDailyBar(Number(timestamp))) ||
+        (unfinishedDate !== null && tradingDate === unfinishedDate) ||
         !Number.isFinite(high) ||
         !Number.isFinite(low) ||
         !Number.isFinite(close) ||
@@ -1031,7 +1062,7 @@ async function fetchYahooDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
       }
 
       points.push({
-        tradingDate: Number.isFinite(timestamp) ? getNyDateKeyFromEpoch(Number(timestamp)) : null,
+        tradingDate,
         high: Number(high),
         low: Number(low),
         close: Number(close),
@@ -1042,8 +1073,8 @@ async function fetchYahooDailyOhlcv(symbol: string): Promise<OhlcvPoint[]> {
     return points;
   } catch {
     warnOnce(
-      `yahoo-ohlcv-exception-${normalizedSymbol}`,
-      `Yahoo OHLCV request threw or timed out for ${normalizedSymbol}. Falling back to Nasdaq history.`,
+      `yahoo-ohlcv-parse-${normalizedSymbol}`,
+      `Invalid Yahoo OHLCV for ${normalizedSymbol}. Falling back to Nasdaq history.`,
     );
     return [];
   }
@@ -1184,7 +1215,10 @@ export async function fetchPulseHistory(symbol: string, since: string) {
 export async function fetchCmfMetrics(
   symbol: string,
 ): Promise<StockCmfMetrics> {
-  const points = await fetchDailyHistory(symbol);
+  return cmfFromHistory(await fetchDailyHistory(symbol));
+}
+
+function cmfFromHistory(points: OhlcvPoint[]): StockCmfMetrics {
   if (points.length >= 7) {
     return getCmfMetrics(points);
   }
@@ -1195,6 +1229,39 @@ export async function fetchCmfMetrics(
     mfVelocity: null,
     dataThrough: null,
   };
+}
+
+export async function fetchStockSnapshot(symbol: string) {
+  const chart = await fetchYahooDailyChart(symbol);
+  const daily = chart && parseDailyQuote(symbol.toUpperCase(), chart);
+  const points = chart ? parseDailyHistory(symbol, chart) : [];
+
+  // A missing price must not discard an otherwise valid volume observation.
+  const result = chart?.chart?.result?.[0];
+  const rawVolumes = result?.indicators?.quote?.[0]?.volume;
+  const unfinishedDate = isBeforeNyCloseOnWeekday() ? getTodayNyDateKey() : null;
+  const volumes = Array.isArray(rawVolumes)
+    ? rawVolumes.filter((value, index): value is number => {
+        const timestamp = result?.timestamp?.[index];
+        return Number.isFinite(value) && (
+          !unfinishedDate || !Number.isFinite(timestamp) ||
+          getNyDateKeyFromEpoch(Number(timestamp)) !== unfinishedDate
+        );
+      })
+    : [];
+
+  function average(days: number) {
+    const recent = volumes.slice(-days);
+    return recent.reduce((sum, volume) => sum + volume, 0) / recent.length;
+  }
+
+  const [quote, avgVolume7d, avgVolume90d, history] = await Promise.all([
+    daily ?? fetchFallbackQuote(symbol),
+    volumes.length ? average(7) : fetchAverageVolume7d(symbol),
+    volumes.length ? average(90) : fetchAverageVolume90d(symbol),
+    points.length >= 7 ? points : fetchNasdaqDailyOhlcv(symbol),
+  ]);
+  return { quote, avgVolume7d, avgVolume90d, cmfMetrics: cmfFromHistory(history) };
 }
 
 export async function fetchAverageVolume90d(

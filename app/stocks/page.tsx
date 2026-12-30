@@ -1,29 +1,15 @@
 import { HeroSection3 } from "../components/hero-section-3";
 import { StocksPageClient } from "./stocks-page-client";
-import {
-  fetchAverageVolume7d,
-  fetchAverageVolume90d,
-  fetchCmfMetrics,
-  fetchStockQuote,
-} from "../lib/stock-quote";
+import { getStockSnapshot } from "../lib/stock-snapshot";
 import { getEnabledStocks } from "../lib/stocks-config";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default async function StocksPage() {
+export default function StocksPage() {
   const enabledStocks = getEnabledStocks();
-  const stocksWithQuotes = await Promise.all(
-    enabledStocks.map(async (stock) => ({
-      ...stock,
-      quote: await fetchStockQuote(stock.symbol),
-      avgVolume7d: await fetchAverageVolume7d(stock.symbol),
-      avgVolume90d: await fetchAverageVolume90d(stock.symbol),
-      cmfMetrics: await fetchCmfMetrics(stock.symbol),
-    })),
-  );
-
-  const stocksForClient = stocksWithQuotes.map((stock, originalIndex) => {
+  async function loadSnapshot(symbol: string) {
+    const stock = await getStockSnapshot(symbol);
     const dayChangePct =
       stock.quote && stock.quote.previousClose > 0
         ? ((stock.quote.close - stock.quote.previousClose) /
@@ -45,7 +31,6 @@ export default async function StocksPage() {
 
     return {
       ...stock,
-      originalIndex,
       metrics: {
         dayChangePct,
         volumeDeltaPct,
@@ -53,7 +38,13 @@ export default async function StocksPage() {
         mfVelocity: stock.cmfMetrics.mfVelocity,
       },
     };
-  });
+  }
+
+  const stocksForClient = enabledStocks.map((config, originalIndex) => ({
+    ...config,
+    originalIndex,
+    snapshot: loadSnapshot(config.symbol),
+  }));
 
   return (
     <main

@@ -294,7 +294,7 @@ export function StockSnapshotSection({
               className={`${styles.forecastWrap} ${isMobileExpanded ? styles.forecastExpanded : ""}`}
             >
               <p className={styles.sourceMeta}>
-                Source: {toSourceLabel(quote.source)} (cached 60s)
+                Source: {toSourceLabel(quote.source)} (60s refresh interval)
                 {SHOW_QUOTE_DEBUG_BADGE && quote.quotePath ? (
                   <span className={styles.debugBadge}>{quote.quotePath}</span>
                 ) : null}

@@ -5,12 +5,7 @@ import { NewsPreviewSection } from "./components/news-preview-section";
 import previewStyles from "./components/news-preview-section.module.css";
 import { StockSnapshotSection } from "./components/stock-snapshot-section";
 import stockSnapshotStyles from "./components/stock-snapshot-section.module.css";
-import {
-  fetchAverageVolume7d,
-  fetchAverageVolume90d,
-  fetchCmfMetrics,
-  fetchStockQuote,
-} from "./lib/stock-quote";
+import { getStockSnapshot } from "./lib/stock-snapshot";
 import { getEnabledStocks } from "./lib/stocks-config";
 import { HeroSection3 } from "./components/hero-section-3";
 
@@ -156,22 +151,10 @@ async function StockPreviewSections({
 }) {
   const previewStocks = enabledStocks.slice(0, 3);
   const previewStocksWithQuotes = await Promise.all(
-    previewStocks.map(async (stock) => {
-      const [quote, avgVolume7d, avgVolume90d, cmfMetrics] = await Promise.all([
-        fetchStockQuote(stock.symbol),
-        fetchAverageVolume7d(stock.symbol),
-        fetchAverageVolume90d(stock.symbol),
-        fetchCmfMetrics(stock.symbol),
-      ]);
-
-      return {
-        ...stock,
-        quote,
-        avgVolume7d,
-        avgVolume90d,
-        cmfMetrics,
-      };
-    }),
+    previewStocks.map(async (stock) => ({
+      ...stock,
+      ...(await getStockSnapshot(stock.symbol)),
+    })),
   );
 
   if (previewStocksWithQuotes.length === 0) {

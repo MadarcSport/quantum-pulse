@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { NewsArticle } from "@/app/lib/news";
+import styles from "./article-reader.module.css";
 
 type ArticleReaderProps = {
   article: NewsArticle;
@@ -11,6 +12,21 @@ type ArticleReaderProps = {
 
 const CLEAR_MODE_STORAGE_KEY = "news-article-clear-mode";
 const ARTICLE_BACKGROUND_FADE_MS = 2550; // Duration for the background fade transition when toggling clear mode
+
+function renderInternalLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(\/[\w/-]+\))/g).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\((\/(?!\/)[\w/-]+)\)$/);
+    return link ? (
+      <Link
+        key={index}
+        href={link[2]}
+        style={{ color: "inherit", textDecoration: "underline" }}
+      >
+        {link[1]}
+      </Link>
+    ) : part;
+  });
+}
 
 export function ArticleReader({ article }: ArticleReaderProps) {
   const [isClearMode, setIsClearMode] = useState(false);
@@ -322,7 +338,7 @@ export function ArticleReader({ article }: ArticleReaderProps) {
             {article.sections.map((section, index) => (
               <section
                 key={section.heading}
-                style={{ display: "grid", gap: 12 }}
+                style={{ display: "grid", gap: 12, minWidth: 0 }}
               >
                 <h2
                   style={{
@@ -335,9 +351,38 @@ export function ArticleReader({ article }: ArticleReaderProps) {
                 </h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} style={{ margin: 0, color: bodyColor }}>
-                    {paragraph}
+                    {renderInternalLinks(paragraph)}
                   </p>
                 ))}
+                {section.table ? (
+                  <div style={{ overflowX: "auto", color: bodyColor }} tabIndex={0}>
+                    <table
+                      aria-label={section.heading}
+                      style={{
+                        width: "100%",
+                        fontSize: 15,
+                        borderSpacing: "12px 8px",
+                        fontVariantNumeric: "tabular-nums",
+                      }}
+                    >
+                      <thead>
+                        <tr>
+                          {section.table.headers.map((header) => (
+                            <th key={header} scope="col">{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody style={{ textAlign: "center", whiteSpace: "nowrap" }}>
+                        {section.table.rows.map(([label, ...cells], rowIndex) => (
+                          <tr key={rowIndex}>
+                            <th scope="row">{label}</th>
+                            {cells.map((cell, index) => <td key={index}>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 {section.bullets?.length ? (
                   <ul
                     style={{
@@ -408,6 +453,26 @@ export function ArticleReader({ article }: ArticleReaderProps) {
               </section>
             ) : null}
           </div>
+
+          {article.slug === "article25" && (
+            <Link href="/stocks" className={styles.dashboardButton}>
+              <svg
+                aria-hidden="true"
+                width="26"
+                height="24"
+                viewBox="0 0 26 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M1 12h6l4-9 5 18 4-9h5" />
+              </svg>
+              <span>Quantum Pulse stock dashboard</span>
+              <span aria-hidden="true" className={styles.arrow}>&rarr;</span>
+            </Link>
+          )}
 
           <p
             style={{

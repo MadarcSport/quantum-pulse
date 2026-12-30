@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, use, useEffect, useState, useTransition } from "react";
+import { StockSkeleton } from "./stock-skeleton";
 import { StockSnapshotSection } from "../components/stock-snapshot-section";
 import {
   ImmersiveExplorer,
@@ -11,16 +12,13 @@ import styles from "./stocks-page-client.module.css";
 
 import type { StockCmfMetrics, StockQuote } from "../lib/stock-quote";
 
-export type StocksPageStock = {
-  symbol: string;
-  name: string;
-  logoUrl?: string;
-  showChart?: boolean;
+import type { StockConfig } from "../lib/stocks-config";
+
+type Snapshot = {
   quote: StockQuote | null;
   avgVolume7d: number | null;
   avgVolume90d: number | null;
   cmfMetrics: StockCmfMetrics;
-  originalIndex: number;
   metrics: {
     dayChangePct: number | null;
     volumeDeltaPct: number | null;
@@ -28,6 +26,27 @@ export type StocksPageStock = {
     mfVelocity: number | null;
   };
 };
+
+type StocksPageStock = StockConfig & {
+  originalIndex: number;
+  snapshot: Promise<Snapshot>;
+};
+
+function StockCard({ stock }: { stock: StocksPageStock }) {
+  const snapshot = use(stock.snapshot);
+  return (
+    <StockSnapshotSection
+      title={stock.symbol}
+      stockName={stock.name}
+      logoUrl={stock.logoUrl}
+      quote={snapshot.quote}
+      avgVolume7d={snapshot.avgVolume7d}
+      avgVolume90d={snapshot.avgVolume90d}
+      cmfMetrics={snapshot.cmfMetrics}
+      showChart={stock.showChart}
+    />
+  );
+}
 
 type FilterKey = "dayChangePct" | "volumeDeltaPct" | "cmfDelta" | "mfVelocity";
 
@@ -70,18 +89,20 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
     modality: "",
   });
 
-  const sortedStocks = useMemo(() => {
-    const filteredStocks = stocks.filter((stock) =>
-      matchesIndustrySelection(stock.symbol, industrySelection),
-    );
-    if (activeFilter === null) {
-      return filteredStocks;
+  const [sorting, startSorting] = useTransition();
+  const sortedStocks = stocks.filter((stock) =>
+    matchesIndustrySelection(stock.symbol, industrySelection),
+  );
+  // Only a global ranking needs to wait for every matching symbol.
+  if (activeFilter !== null) {
+    const values = new Map<string, number | null>();
+    for (const stock of sortedStocks) {
+      values.set(stock.symbol, use(stock.snapshot).metrics[activeFilter]);
     }
-
-    return filteredStocks.sort((left, right) => {
+    sortedStocks.sort((left, right) => {
       const metricOrder = compareNullableDesc(
-        left.metrics[activeFilter],
-        right.metrics[activeFilter],
+        values.get(left.symbol) ?? null,
+        values.get(right.symbol) ?? null,
       );
 
       if (metricOrder !== 0) {
@@ -90,7 +111,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
 
       return left.originalIndex - right.originalIndex;
     });
-  }, [activeFilter, industrySelection, stocks]);
+  }
 
   const activeLabel = FILTER_OPTIONS.find(
     (option) => option.key === activeFilter,
@@ -175,7 +196,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
           </div>
 
           <div className={styles.filterState}>
-            {activeLabel ? `Sorted by ${activeLabel}` : "Default order"}
+            {sorting ? "Sorting..." : activeLabel ? `Sorted by ${activeLabel}` : "Default order"}
           </div>
         </div>
       </section>
@@ -216,7 +237,7 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
                   className={`${styles.filterButton} ${activeFilter === option.key ? styles.filterButtonActive : ""}`}
                   aria-pressed={activeFilter === option.key}
                   onClick={() => {
-                    setActiveFilter(option.key);
+                    startSorting(() => setActiveFilter(option.key));
                     setCurrentPage(1);
                     setIsFilterOpen(false);
                   }}
@@ -250,17 +271,9 @@ export function StocksPageClient({ stocks }: { stocks: StocksPageStock[] }) {
           </p>
         )}
         {paginatedStocks.map((stock) => (
-          <StockSnapshotSection
-            key={stock.symbol}
-            title={stock.symbol}
-            stockName={stock.name}
-            logoUrl={stock.logoUrl}
-            quote={stock.quote}
-            avgVolume7d={stock.avgVolume7d}
-            avgVolume90d={stock.avgVolume90d}
-            cmfMetrics={stock.cmfMetrics}
-            showChart={stock.showChart}
-          />
+          <Suspense key={stock.symbol} fallback={<StockSkeleton name={stock.name} />}>
+            <StockCard stock={stock} />
+          </Suspense>
         ))}
       </div>
 
