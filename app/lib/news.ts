@@ -455,7 +455,8 @@ export async function getAllArticles() {
   );
 
   return articles.sort(
-    (left, right) => getArticleTimestamp(right) - getArticleTimestamp(left),
+    (left, right) => getArticleTimestamp(right) - getArticleTimestamp(left) ||
+      right.slug.localeCompare(left.slug, "en", { numeric: true }),
   );
 }
 

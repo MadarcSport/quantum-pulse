@@ -454,7 +454,9 @@ export function ArticleReader({ article }: ArticleReaderProps) {
             ) : null}
           </div>
 
-          {article.slug === "article25" && (
+          {article.sections.some((section) =>
+            section.paragraphs.some((paragraph) => paragraph.includes("](/stocks)")),
+          ) && (
             <Link href="/stocks" className={styles.dashboardButton}>
               <svg
                 aria-hidden="true"
