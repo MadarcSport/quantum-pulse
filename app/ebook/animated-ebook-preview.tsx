@@ -8,16 +8,16 @@ import styles from "./page.module.css";
 const MODEL_URL = "/Quantum_Pulse_Animated_Book_2.glb";
 const PAGE_TURN_CLIP = "Cover_to_Page_12";
 
-// Edit start and end in seconds on the GLB timeline. Each row moves to
-// the listed spread. The left arrow plays that same range in reverse.
-const PAGE_TURNS = [
-  { start: 0.9, end: 2.45, spread: "Inside cover" },
-  { start: 3.35, end: 4.9, spread: "Pages 1–2" },
-  { start: 5.8, end: 7.35, spread: "Pages 3–4" },
-  { start: 8.25, end: 9.8, spread: "Pages 5–6" },
-  { start: 10.7, end: 12.25, spread: "Pages 7–8" },
-  { start: 13.15, end: 14.7, spread: "Pages 9–10" },
-  { start: 15.6, end: 17.15, spread: "Pages 11–12" },
+// Resting poses between consecutive page turns, in GLB timeline seconds.
+const SPREADS = [
+  { time: 0.52, label: "Cover" },
+  { time: 2.47, label: "Inside cover" },
+  { time: 3.92, label: "Pages 1–2" },
+  { time: 5.25, label: "Pages 3–4" },
+  { time: 6.55, label: "Pages 5–6" },
+  { time: 7.83, label: "Pages 7–8" },
+  { time: 9.18, label: "Pages 9–10" },
+  { time: 10.77, label: "Pages 11–12" },
 ];
 
 type PageTurn = {
@@ -90,13 +90,13 @@ export function AnimatedEbookPreview() {
   const [turn, setTurn] = useState<PageTurn | null>(null);
 
   function turnPage(direction: -1 | 1) {
-    const segment = PAGE_TURNS[direction === 1 ? spread : spread - 1];
-    if (turn || !segment) return;
+    const destination = spread + direction;
+    if (turn || !SPREADS[destination]) return;
 
     setTurn({
-      from: direction === 1 ? segment.start : segment.end,
-      to: direction === 1 ? segment.end : segment.start,
-      destination: spread + direction,
+      from: SPREADS[spread].time,
+      to: SPREADS[destination].time,
+      destination,
       instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     });
   }
@@ -134,13 +134,11 @@ export function AnimatedEbookPreview() {
         >
           ←
         </button>
-        <span aria-live="polite">
-          {PAGE_TURNS[spread - 1]?.spread ?? "Cover"}
-        </span>
+        <span aria-live="polite">{SPREADS[spread].label}</span>
         <button
           type="button"
           aria-label="Next page"
-          aria-disabled={spread === PAGE_TURNS.length || turn !== null}
+          aria-disabled={spread === SPREADS.length - 1 || turn !== null}
           onClick={() => turnPage(1)}
         >
           →

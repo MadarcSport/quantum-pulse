@@ -129,3 +129,144 @@
   opacity: 0.65;
   cursor: wait;
 }
+
+.reading {
+  margin: clamp(48px, 7vw, 80px) auto 0;
+  max-width: 60rem;
+  padding-top: 32px;
+  border-top: 1px solid rgba(125, 211, 252, 0.18);
+  color: #f8fafc;
+}
+
+.reading h2 {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 22px;
+  justify-items: start;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0c2135, #07111f);
+}
+
+.cover {
+  grid-row: 1 / 5;
+  align-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 8px #0008);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover {
+    transition: transform 200ms ease;
+    transform: perspective(600px) rotateY(8deg);
+  }
+
+  .book:hover .cover,
+  .book:focus-within .cover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 920px) {
+  .books {
+    gap: 12px;
+    row-gap: 0;
+  }
+
+  .book {
+    grid-column: auto;
+    grid-row: span 5;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    justify-items: center;
+    padding: 16px clamp(8px, 2.5vw, 20px);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .cover {
+    grid-row: auto;
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+.book:hover,
+.book:focus-within {
+  border-color: #38bdf8;
+}
+
+.book > span {
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.1);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.book h3 {
+  margin: 16px 0 8px;
+  font-size: 1.2rem;
+}
+
+.book p {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.book a {
+  margin-top: auto;
+  padding: 10px 18px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: #131921;
+  color: #ff9900;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book a:hover,
+.book a:focus-visible {
+  background: #232f3e;
+  box-shadow: 0 0 12px #ff990033;
+}
+
+@media (max-width: 500px) {
+  .book > span {
+    align-self: center;
+    padding: 4px 6px;
+    font-size: 0.75rem;
+  }
+
+  .book h3 {
+    font-size: 1rem;
+  }
+
+  .book p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .book a {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 4px;
+    font-size: 0.8125rem;
+    text-wrap: balance;
+  }
+}
