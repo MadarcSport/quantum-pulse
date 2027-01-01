@@ -13,19 +13,40 @@ type ArticleReaderProps = {
 const CLEAR_MODE_STORAGE_KEY = "news-article-clear-mode";
 const ARTICLE_BACKGROUND_FADE_MS = 2550; // Duration for the background fade transition when toggling clear mode
 
-function renderInternalLinks(text: string) {
-  return text.split(/(\[[^\]]+\]\(\/[\w/-]+\))/g).map((part, index) => {
-    const link = part.match(/^\[([^\]]+)\]\((\/(?!\/)[\w/-]+)\)$/);
-    return link ? (
-      <Link
-        key={index}
-        href={link[2]}
-        style={{ color: "inherit", textDecoration: "underline" }}
-      >
-        {link[1]}
-      </Link>
-    ) : part;
-  });
+function renderArticleLinks(text: string) {
+  return text
+    .split(/(\[[^\]]+\]\((?:\/(?!\/)[\w/-]+|https?:\/\/[^)]+)\))/g)
+    .map((part, index) => {
+      const link = part.match(
+        /^\[([^\]]+)\]\(((?:\/(?!\/)[\w/-]+)|(?:https?:\/\/[^)]+))\)$/,
+      );
+
+      if (!link) {
+        return part;
+      }
+
+      const href = link[2];
+      const sharedStyle = {
+        color: "inherit",
+        textDecoration: "underline",
+      };
+
+      return href.startsWith("/") ? (
+        <Link key={index} href={href} style={sharedStyle}>
+          {link[1]}
+        </Link>
+      ) : (
+        <a
+          key={index}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={sharedStyle}
+        >
+          {link[1]}
+        </a>
+      );
+    });
 }
 
 export function ArticleReader({ article }: ArticleReaderProps) {
@@ -351,7 +372,7 @@ export function ArticleReader({ article }: ArticleReaderProps) {
                 </h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} style={{ margin: 0, color: bodyColor }}>
-                    {renderInternalLinks(paragraph)}
+                    {renderArticleLinks(paragraph)}
                   </p>
                 ))}
                 {section.table ? (
