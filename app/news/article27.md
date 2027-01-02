@@ -1,4 +1,5 @@
 ---
+category: educational
 thumbnailImageUrl: "/news/quantum-computing-roadmap-2027-cover.webp"
 thumbnailImageAlt: "AI-generated illustration of a laptop showing a one-qubit quantum circuit beside a quantum processor"
 heroImageUrl: "/news/quantum-computing-roadmap-2027-cover.webp"

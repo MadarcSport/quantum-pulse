@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/removable-quantum-link-cover.webp"
 thumbnailImageAlt: "Editorial illustration of two superconducting processor modules connected by curved microwave cables"
 heroImageUrl: "/news/removable-quantum-link-cover.webp"

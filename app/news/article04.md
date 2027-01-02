@@ -1,4 +1,5 @@
 ---
+category: educational
 thumbnailImageUrl: "https://res.cloudinary.com/db7i9febj/image/upload/v1781146019/article_June_11_good_002_vsbuiq.png"
 thumbnailImageAlt: "Quantum Computing vs. AI: Rivals or Partners?"
 heroImageUrl: "https://res.cloudinary.com/db7i9febj/image/upload/v1781146019/article_June_11_good_002_vsbuiq.png"

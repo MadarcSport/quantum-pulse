@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/google-mit-quantum-cover.webp"
 thumbnailImageAlt: "Concept illustration of a gold cryostat in a university laboratory overlooking a brick campus"
 heroImageUrl: "/news/google-mit-quantum-cover.webp"

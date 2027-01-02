@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/helios-gpu-cover.webp"
 thumbnailImageAlt: "Illustration of a trapped-ion vacuum chamber and laser optics in front of server racks"
 heroImageUrl: "/news/helios-gpu-cover.webp"

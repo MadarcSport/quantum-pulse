@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/qbts-quantumct.webp"
 thumbnailImageAlt: "QuantumCT’s $15 million order exceeds D-Wave’s $10.45 million in nine-month revenue"
 heroImageUrl: "/news/qbts-quantumct.webp"

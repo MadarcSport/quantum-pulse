@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/dwave-davidson-cover-v2.webp"
 thumbnailImageAlt: "AI-generated illustration of a quantum computing cabinet in a laboratory"
 heroImageUrl: "/news/dwave-davidson-cover-v2.webp"

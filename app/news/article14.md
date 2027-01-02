@@ -1,4 +1,5 @@
 ---
+category: educational
 thumbnailImageUrl: "/news/quantum-industries-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a researcher beside the copper stages of a quantum computer’s dilution refrigerator"
 heroImageUrl: "/news/quantum-industries-cover.webp"

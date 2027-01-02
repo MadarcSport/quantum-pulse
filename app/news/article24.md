@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/fermionic-simulation-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a quantum processor package on a laboratory workbench"
 heroImageUrl: "/news/fermionic-simulation-cover.webp"

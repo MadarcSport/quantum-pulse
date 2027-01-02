@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/quantum-buyers-cover.webp"
 thumbnailImageAlt: "Concept illustration of a laptop used to book time on a quantum computer, with a gold dilution refrigerator behind glass"
 heroImageUrl: "/news/quantum-buyers-cover.webp"

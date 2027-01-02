@@ -89,7 +89,7 @@ export function TopNav({ authEnabled = true }: TopNavProps) {
           style={getLinkStyle(isNewsActive)}
           onClick={onNavigate}
         >
-          News
+          News &amp; Insights
         </Link>
         <Link
           href="/ebook"

@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/aalto-quantum-processor-inline.webp"
 thumbnailImageAlt: "Editorial illustration of an experimental processor package and coaxial connections on a laboratory bench"
 heroImageUrl: "/news/aalto-quantum-lab-cover.webp"

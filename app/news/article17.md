@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/ibm-falcon-chip-inline.webp"
 thumbnailImageAlt: "Editorial illustration of a chip in a metal sample holder with coaxial cables on a laboratory workbench"
 heroImageUrl: "/news/ibm-falcon-testbed-cover.webp"

@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/post-quantum-cover.webp"
 thumbnailImageAlt: "Editorial illustration of fiber-optic cables leading through a data center toward a quantum cryostat"
 heroImageUrl: "/news/post-quantum-cover.webp"

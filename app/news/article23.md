@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/quantum-stocks-2027-inline.webp"
 thumbnailImageAlt: "Close-up of blue chiplets connected by fine gold wires"
 heroImageUrl: "/news/quantum-stocks-2027-cover.webp"

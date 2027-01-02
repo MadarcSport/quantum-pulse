@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/tpu-quantum-decoder-cover.webp"
 thumbnailImageAlt: "Editorial illustration of an AI accelerator chip and surrounding memory modules on a circuit board"
 heroImageUrl: "/news/tpu-quantum-decoder-cover.webp"

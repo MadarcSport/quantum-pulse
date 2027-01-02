@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "https://res.cloudinary.com/db7i9febj/image/upload/v1780396301/arti001_adysdi.png"
 thumbnailImageAlt: "Photonic chip concept illustrating portable quantum computing"
 heroImageUrl: "https://res.cloudinary.com/db7i9febj/image/upload/v1780396301/arti001_adysdi.png"

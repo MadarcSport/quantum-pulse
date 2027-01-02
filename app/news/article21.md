@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/ion-trap-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a miniature ion trap with sculpted electrodes on a ceramic mount"
 heroImageUrl: "/news/ion-trap-cover.webp"

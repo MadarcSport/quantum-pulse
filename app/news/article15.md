@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/psiquantum-foundry-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a patterned silicon wafer on an inspection stage in a semiconductor cleanroom"
 heroImageUrl: "/news/psiquantum-foundry-cover.webp"

@@ -11,7 +11,7 @@ export async function NewsPreviewSection() {
     <section className={styles.section} aria-label="News preview">
       <div className={styles.header}>
         <div className={styles.headerText}>
-          <p className={styles.kicker}>News Preview</p>
+          <p className={styles.kicker}>News &amp; Insights</p>
           <h2 className={styles.title}>Latest Quantum Articles</h2>
         </div>
       </div>
@@ -57,7 +57,7 @@ export async function NewsPreviewSection() {
         </div>
 
         <Link href="/news" className={styles.newsLink}>
-          <p className={styles.newsLinkKicker}>Visit News</p>
+          <p className={styles.newsLinkKicker}>Visit News &amp; Insights</p>
           <p className={styles.newsLinkTitle}>See all articles</p>
           <p className={styles.newsLinkText}>
             Open the full news page for every story.

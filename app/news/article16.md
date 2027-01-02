@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/orca-data-center-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a quantum accelerator rack alongside conventional servers in a data center"
 heroImageUrl: "/news/orca-data-center-cover.webp"

@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/horizon-carbon-cover.webp"
 thumbnailImageAlt: "Concept illustration of conventional code flowing into a quantum circuit"
 heroImageUrl: "/news/horizon-carbon-cover.webp"

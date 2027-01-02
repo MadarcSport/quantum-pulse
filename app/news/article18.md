@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/pasqal-fpt-data-center-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a quantum equipment cabinet alongside GPU server racks"
 heroImageUrl: "/news/pasqal-fpt-data-center-cover.webp"

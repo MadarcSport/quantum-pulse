@@ -1,4 +1,5 @@
 ---
+category: educational
 thumbnailImageUrl: "/news/post-quantum-cover.webp"
 thumbnailImageAlt: "Concept illustration of glowing fiber-optic cables leading through a data center toward a gold quantum cryostat"
 heroImageUrl: "/news/post-quantum-cover.webp"

@@ -8,7 +8,17 @@ export type NewsSection = {
   table?: { headers: string[]; rows: string[][] };
 };
 
-export type NewsArticle = {
+export const categories = {
+  news: "News",
+  educational: "Educational",
+  "market-analysis": "Market Analysis",
+} as const;
+
+export function isCategory(value: unknown): value is keyof typeof categories {
+  return typeof value === "string" && Object.hasOwn(categories, value);
+}
+
+export type NewsArticle = ArticleMetadata & {
   slug: string;
   title: string;
   date: string;
@@ -16,15 +26,10 @@ export type NewsArticle = {
   summary: string;
   sections: NewsSection[];
   conclusion: string;
-  thumbnailImageUrl?: string;
-  thumbnailImageAlt?: string;
-  heroImageUrl?: string;
-  heroImageAlt?: string;
-  inlineImageUrl?: string;
-  inlineImageAlt?: string;
 };
 
-type NewsImageConfig = {
+type ArticleMetadata = {
+  category: keyof typeof categories;
   thumbnailImageUrl?: string;
   thumbnailImageAlt?: string;
   heroImageUrl?: string;
@@ -44,7 +49,7 @@ function parseFrontmatter(markdown: string) {
   if (lines[0]?.trim() !== "---") {
     return {
       body: normalized.trim(),
-      imageConfig: undefined,
+      metadata: { category: "news" } as const,
     };
   }
 
@@ -55,11 +60,11 @@ function parseFrontmatter(markdown: string) {
   if (endIndex === -1) {
     return {
       body: normalized.trim(),
-      imageConfig: undefined,
+      metadata: { category: "news" } as const,
     };
   }
 
-  const imageConfig: NewsImageConfig = {};
+  const metadata: ArticleMetadata = { category: "news" };
   const frontmatterLines = lines.slice(1, endIndex);
 
   for (const rawLine of frontmatterLines) {
@@ -84,7 +89,9 @@ function parseFrontmatter(markdown: string) {
       continue;
     }
 
-    if (
+    if (key === "category" && isCategory(value)) {
+      metadata.category = value;
+    } else if (
       key === "thumbnailImageUrl" ||
       key === "thumbnailImageAlt" ||
       key === "heroImageUrl" ||
@@ -92,7 +99,7 @@ function parseFrontmatter(markdown: string) {
       key === "inlineImageUrl" ||
       key === "inlineImageAlt"
     ) {
-      imageConfig[key] = value;
+      metadata[key] = value;
     }
   }
 
@@ -101,7 +108,7 @@ function parseFrontmatter(markdown: string) {
       .slice(endIndex + 1)
       .join("\n")
       .trim(),
-    imageConfig: Object.keys(imageConfig).length ? imageConfig : undefined,
+    metadata,
   };
 }
 
@@ -133,7 +140,7 @@ function createSummary(text: string, maxLength = 260) {
 function createFallbackArticle(
   slug: string,
   markdown: string,
-  imageConfig?: NewsImageConfig,
+  metadata: ArticleMetadata,
 ): NewsArticle {
   const normalizedMarkdown = markdown.trim();
 
@@ -145,7 +152,7 @@ function createFallbackArticle(
     summary: createSummary(normalizedMarkdown),
     sections: [],
     conclusion: "",
-    ...imageConfig,
+    ...metadata,
   };
 }
 
@@ -301,7 +308,7 @@ function parseLegacyStructuredBody(articleBody: string) {
 }
 
 function parseArticle(slug: string, markdown: string): NewsArticle {
-  const { body: parsedBody, imageConfig } = parseFrontmatter(markdown);
+  const { body: parsedBody, metadata } = parseFrontmatter(markdown);
   const normalized = parsedBody.replace(/\r\n/g, "\n").trim();
   const rawLines = normalized.split("\n");
   const nonEmptyLineIndices = rawLines
@@ -309,7 +316,7 @@ function parseArticle(slug: string, markdown: string): NewsArticle {
     .filter((entry) => Boolean(entry.line));
 
   if (nonEmptyLineIndices.length < 1) {
-    return createFallbackArticle(slug, normalized, imageConfig);
+    return createFallbackArticle(slug, normalized, metadata);
   }
 
   const title = nonEmptyLineIndices[0].line;
@@ -324,7 +331,7 @@ function parseArticle(slug: string, markdown: string): NewsArticle {
   const blocks = splitIntoBlocks(bodyLines);
 
   if (blocks.length === 0) {
-    return createFallbackArticle(slug, normalized, imageConfig);
+    return createFallbackArticle(slug, normalized, metadata);
   }
 
   let intro = "";
@@ -427,7 +434,7 @@ function parseArticle(slug: string, markdown: string): NewsArticle {
     summary: createSummary(summarySource),
     sections,
     conclusion,
-    ...imageConfig,
+    ...metadata,
   };
 }
 

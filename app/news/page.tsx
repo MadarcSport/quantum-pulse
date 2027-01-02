@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllArticles } from "@/app/lib/news";
+import { categories, getAllArticles, isCategory } from "@/app/lib/news";
 import { HeroSection3 } from "../components/hero-section-3";
 import paginationStyles from "../stocks/stocks-page-client.module.css";
 import styles from "./page.module.css";
@@ -8,18 +8,28 @@ import styles from "./page.module.css";
 const ARTICLES_PER_PAGE = 6;
 
 type NewsPageProps = {
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{
+    page?: string | string[];
+    category?: string | string[];
+  }>;
 };
 
-function pageHref(page: number) {
-  return page === 1 ? "/news#articles" : `/news?page=${page}#articles`;
+function articlesHref(category: string, page = 1) {
+  const params = new URLSearchParams();
+  if (category !== "all") params.set("category", category);
+  if (page > 1) params.set("page", String(page));
+  return `/news${params.size ? `?${params}` : ""}#articles`;
 }
 
 export default async function NewsPage({ searchParams }: NewsPageProps) {
-  const [articles, { page }] = await Promise.all([
+  const [allArticles, { page, category }] = await Promise.all([
     getAllArticles(),
     searchParams,
   ]);
+  const selected = isCategory(category) ? category : "all";
+  const articles = selected === "all"
+    ? allArticles
+    : allArticles.filter((article) => article.category === selected);
   const totalPages = Math.max(
     1,
     Math.ceil(articles.length / ARTICLES_PER_PAGE),
@@ -34,8 +44,8 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
     <main className={styles.pageRoot}>
       <section className={styles.pageShell}>
         <HeroSection3
-          title="Quantum News"
-          description="Latest news and articles about quantum computing markets, companies, and technology."
+          title="Quantum News & Insights"
+          description="Explore quantum computing news, educational guides and market analysis."
         />
 
         <header className={styles.pageHeader}>
@@ -52,11 +62,23 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
               unoptimized
             />
           </div>
-          <p className={styles.kicker}>Quantum Industry News</p>
-          <h1 className={styles.heading}>Latest News In Quantum Computing</h1>
+          <p className={styles.kicker}>Quantum Computing</p>
+          <h1 className={styles.heading}>News &amp; Insights</h1>
         </header>
 
-        <div id="articles" className={styles.newsGrid}>
+        <nav id="articles" className={styles.filters} aria-label="Article categories">
+          {Object.entries({ all: "All", ...categories }).map(([key, label]) => (
+            <Link
+              key={key}
+              href={articlesHref(key)}
+              aria-current={key === selected ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className={styles.newsGrid}>
           {visibleArticles.map((article) => (
             <Link
               key={article.slug}
@@ -88,7 +110,10 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                 </div>
 
                 <div className={styles.cardHeader}>
-                  <p className={styles.cardDate}>{article.date || "Undated"}</p>
+                  <div className={styles.meta}>
+                    <span className={styles.badge}>{categories[article.category]}</span>
+                    <p className={styles.cardDate}>{article.date || "Undated"}</p>
+                  </div>
                   <h2 className={styles.cardTitle}>{article.title}</h2>
                 </div>
 
@@ -111,7 +136,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
             >
               {currentPage > 1 && (
                 <Link
-                  href={pageHref(currentPage - 1)}
+                  href={articlesHref(selected, currentPage - 1)}
                   className={paginationStyles.paginationArrow}
                   aria-label="Go to previous news page"
                 >
@@ -124,7 +149,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                 return (
                   <Link
                     key={pageNumber}
-                    href={pageHref(pageNumber)}
+                    href={articlesHref(selected, pageNumber)}
                     className={`${paginationStyles.paginationPage} ${isCurrent ? paginationStyles.paginationPageActive : ""}`}
                     aria-current={isCurrent ? "page" : undefined}
                     aria-label={`Go to news page ${pageNumber}`}
@@ -135,7 +160,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
               })}
               {currentPage < totalPages && (
                 <Link
-                  href={pageHref(currentPage + 1)}
+                  href={articlesHref(selected, currentPage + 1)}
                   className={paginationStyles.paginationArrow}
                   aria-label="Go to next news page"
                 >

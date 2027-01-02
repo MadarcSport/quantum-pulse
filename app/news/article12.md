@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/quantum-buyers-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a laptop in front of a quantum computer's dilution refrigerator"
 heroImageUrl: "/news/quantum-buyers-cover.webp"

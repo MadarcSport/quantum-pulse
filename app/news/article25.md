@@ -1,4 +1,5 @@
 ---
+category: market-analysis
 thumbnailImageUrl: "/news/quantum-money-flow-cover.webp"
 thumbnailImageAlt: "Blue and amber light trails diverging across a quantum chip"
 heroImageUrl: "/news/quantum-money-flow-cover.webp"

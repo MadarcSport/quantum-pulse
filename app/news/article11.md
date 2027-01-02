@@ -1,4 +1,5 @@
 ---
+category: news
 thumbnailImageUrl: "/news/france-proqcima-cover.webp"
 thumbnailImageAlt: "Editorial illustration of a dilution refrigerator in a quantum lab with a French flag"
 heroImageUrl: "/news/france-proqcima-cover.webp"
