@@ -65,7 +65,7 @@ export function HeroSection() {
             color: "#38bdf8",
           }}
         >
-          React Three Fiber • drei • Draco-ready
+          QUANTUM SECTOR • MARKET INTELLIGENCE
         </p>
         <h1
           ref={titleRef}

@@ -9,6 +9,11 @@ import { getStockSnapshot } from "./lib/stock-snapshot";
 import { getEnabledStocks } from "./lib/stocks-config";
 import { HeroSection3 } from "./components/hero-section-3";
 
+const homepageDescription =
+  "Discover quantum computing stocks, track market trends, and explore the latest industry news, company insights and educational resources.";
+
+export const metadata = { description: homepageDescription };
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -230,7 +235,7 @@ export default function Home() {
       >
         <HeroSection3
           title="Quantum Computing"
-          description="Selection of Stocks involved in Quantum Computing research, development, or applications."
+          description={homepageDescription}
         />
 
         <section className={previewStyles.section} aria-label="Stocks preview">

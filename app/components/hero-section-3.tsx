@@ -12,7 +12,7 @@ type HeroSection3Props = {
 };
 
 export function HeroSection3({
-  kicker = "React Three Fiber • drei • Draco-ready",
+  kicker = "QUANTUM SECTOR • MARKET INTELLIGENCE",
   title = "Quantum Stocks",
   description = "Selection of Stocks involved in Quantum Computing research, development, or applications.",
   children,
